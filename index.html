@@ -2,326 +2,548 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Ex.8 瞬間英作</title>
+<title>日常生活の表現 ドリル</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--safe-top:env(safe-area-inset-top);--safe-bot:env(safe-area-inset-bottom)}
 html,body{height:100%;overflow:hidden}
-body{background:linear-gradient(145deg,#0a0a1a 0%,#111128 50%,#0d1b2a 100%);font-family:'Noto Sans JP','DM Sans',sans-serif;color:#fff;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body{background:linear-gradient(145deg,#0a0a1a 0%,#111128 50%,#0d1b2a 100%);
+  font-family:-apple-system,'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',sans-serif;
+  color:#fff;padding-top:var(--safe-top);padding-bottom:var(--safe-bot);
+  padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.mono{font-family:'SF Mono','Menlo','Consolas',monospace}
+.screen{display:none;height:100%}
+.screen.active{display:flex;flex-direction:column}
 
-#menu-screen{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
-.menu-inner{max-width:480px;width:100%}
-.menu-title{font-family:'Space Mono',monospace;font-size:22px;font-weight:700;margin-bottom:2px}
-.menu-sub{color:rgba(255,255,255,0.4);font-size:11px;font-weight:300;margin-bottom:24px}
-.menu-section-label{font-size:9px;color:rgba(255,255,255,0.3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;font-weight:500}
-.menu-toggle-row{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
-.menu-toggle{padding:8px 16px;border-radius:100px;cursor:pointer;transition:all 0.25s;font-size:12px;font-weight:500;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.6);user-select:none}
-.menu-toggle.active{background:rgba(224,122,95,0.12);border-color:rgba(224,122,95,0.4);color:#E07A5F}
-.auto-settings{margin-top:-8px;margin-bottom:18px;display:none;padding:10px 14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px}
-.auto-settings.visible{display:block}
-.auto-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
-.auto-row:last-child{margin-bottom:0}
-.auto-label{font-size:12px;color:rgba(255,255,255,0.5)}
-.auto-val{display:flex;align-items:center;gap:6px}
-.auto-val button{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.auto-val .sec-num{font-family:'Space Mono',monospace;font-size:15px;color:#E07A5F;min-width:24px;text-align:center}
-.start-btn{width:100%;padding:14px;border-radius:12px;border:none;background:linear-gradient(135deg,#E07A5F,#c1554a);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:'Noto Sans JP',sans-serif;margin-top:4px;box-shadow:0 4px 20px rgba(224,122,95,0.25)}
+/* MENU */
+.menu-screen{padding:16px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.menu-header{text-align:center;margin-bottom:18px}
+.menu-logo{font-size:10px;letter-spacing:2px;color:rgba(255,255,255,0.25);text-transform:uppercase;margin-bottom:3px}
+.menu-title{font-size:22px;font-weight:700;background:linear-gradient(135deg,#E07A5F,#F2CC8F);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.menu-sub{font-size:11px;color:rgba(255,255,255,0.3);margin-top:3px}
+.menu-grid{display:grid;gap:10px}
+.menu-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:14px 16px;cursor:pointer;transition:all 0.15s}
+.menu-card:active{transform:scale(0.98);background:rgba(255,255,255,0.06)}
+.mc-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.mc-num{font-size:11px;font-weight:700;color:#E07A5F;min-width:34px}
+.mc-title{flex:1;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-count{font-size:10px;color:rgba(255,255,255,0.3)}
+.mc-progress{height:3px;background:rgba(255,255,255,0.06);border-radius:2px;margin-bottom:5px}
+.mc-progress-fill{height:100%;border-radius:2px;background:#52B788;transition:width 0.3s}
+.mc-stats{display:flex;gap:10px;font-size:10px;color:rgba(255,255,255,0.3)}
+.mc-stat-ok{color:rgba(82,183,136,0.7)}
+.mc-stat-ng{color:rgba(239,71,111,0.7)}
+.mc-sections{font-size:10px;color:rgba(255,255,255,0.2);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shuffle-row{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 8px;padding:10px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);cursor:pointer}
+.shuffle-label{font-size:12px;color:rgba(255,255,255,0.4)}
+.sw{width:36px;height:20px;border-radius:10px;background:rgba(255,255,255,0.1);position:relative;transition:background 0.2s}
+.sw.on{background:rgba(224,122,95,0.5)}
+.sw::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left 0.2s}
+.sw.on::after{left:18px}
 
-#practice-screen{display:none;height:100%;flex-direction:column}
-.prac-header{padding:8px 12px;display:flex;align-items:center;gap:8px}
-.back-btn{background:none;border:none;color:rgba(255,255,255,0.4);cursor:pointer;padding:6px;display:flex}
-.prac-header-info{flex:1}
-.prac-header-label{font-size:9px;color:rgba(255,255,255,0.35);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
-.progress-wrap{position:relative;height:24px;display:flex;align-items:center;cursor:pointer}
-.progress-track{width:100%;height:3px;background:rgba(255,255,255,0.06);border-radius:2px;position:relative}
-.progress-fill{height:100%;background:#E07A5F;border-radius:2px;transition:width 0.3s;position:relative}
-.progress-thumb{position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:12px;height:12px;border-radius:50%;background:#E07A5F;border:2px solid #fff;box-shadow:0 0 6px rgba(224,122,95,0.4)}
-.progress-num{position:absolute;top:-16px;right:-10px;font-family:'Space Mono',monospace;font-size:9px;color:#E07A5F;background:rgba(10,10,26,0.9);padding:1px 5px;border-radius:4px;white-space:nowrap;pointer-events:none}
-.prac-counter{font-family:'Space Mono',monospace;font-size:11px;color:rgba(255,255,255,0.3);cursor:pointer;padding:3px 6px;border-radius:6px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08)}
-.jump-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:100;align-items:center;justify-content:center;padding:20px}
-.jump-overlay.visible{display:flex}
-.jump-modal{background:#1a1a2e;border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:18px;max-width:340px;width:100%;max-height:70vh;display:flex;flex-direction:column}
-.jump-modal-title{font-size:13px;font-weight:600;margin-bottom:12px;color:rgba(255,255,255,0.7)}
-.jump-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;overflow-y:auto;padding:2px}
-.jump-cell{height:40px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.5);font-family:'Space Mono',monospace;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+/* OVERLAYS */
+.overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:100;align-items:center;justify-content:center;padding:20px}
+.overlay.visible{display:flex}
+.modal{background:#1a1a2e;border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:18px;max-width:360px;width:100%;max-height:75vh;display:flex;flex-direction:column}
+
+/* Section Select */
+.sec-title{font-size:14px;font-weight:600;margin-bottom:4px}
+.sec-sub{font-size:11px;color:rgba(255,255,255,0.35);margin-bottom:10px}
+.sec-list{overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:2px;-webkit-overflow-scrolling:touch}
+.sec-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.03);cursor:pointer;transition:all 0.15s}
+.sec-item:active{background:rgba(255,255,255,0.08)}
+.sec-item.selected{border-color:rgba(224,122,95,0.5);background:rgba(224,122,95,0.1)}
+.sec-cb{width:18px;height:18px;border-radius:4px;border:1.5px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sec-item.selected .sec-cb{border-color:#E07A5F;background:#E07A5F}
+.sec-item.selected .sec-cb::after{content:'\2713';font-size:12px;color:#fff}
+.sec-name{flex:1;font-size:13px}
+.sec-cnt{font-size:10px;color:rgba(255,255,255,0.3)}
+.sec-actions{display:flex;gap:8px;margin-top:12px}
+.sec-btn{flex:1;padding:10px;border-radius:10px;border:none;font-size:13px;font-weight:600;cursor:pointer}
+.sec-btn.cancel{background:transparent;color:rgba(255,255,255,0.4);border:1px solid rgba(255,255,255,0.1)}
+.sec-btn.ok{background:#E07A5F;color:#fff}
+.sec-btn:disabled{opacity:0.3}
+.sec-all{padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);background:transparent;color:rgba(255,255,255,0.5);font-size:11px;cursor:pointer;margin-bottom:8px}
+
+/* Mode Select */
+.mode-title{font-size:14px;font-weight:600;margin-bottom:14px;text-align:center}
+.mode-btn{width:100%;padding:12px;border-radius:10px;border:none;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:8px;text-align:left;display:flex;align-items:center;gap:10px}
+.mode-btn .icon{font-size:16px;width:24px;text-align:center}
+.mode-btn .info{flex:1}
+.mode-btn .info-sub{font-size:10px;opacity:0.6;margin-top:2px}
+.mode-btn.start{background:rgba(224,122,95,0.15);color:#E07A5F;border:1px solid rgba(224,122,95,0.3)}
+.mode-btn.resume{background:rgba(242,204,143,0.12);color:#F2CC8F;border:1px solid rgba(242,204,143,0.3)}
+.mode-btn.retry{background:rgba(239,71,111,0.12);color:#EF476F;border:1px solid rgba(239,71,111,0.3)}
+.mode-btn.reset{background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.4);border:1px solid rgba(255,255,255,0.08);margin-top:4px}
+.mode-btn.mcancel{background:transparent;color:rgba(255,255,255,0.35);border:1px solid rgba(255,255,255,0.08)}
+.mode-btn:disabled{opacity:0.25;pointer-events:none}
+
+/* PRACTICE */
+.practice-screen{max-width:480px;margin:0 auto;width:100%}
+.header{padding:10px 16px 6px;display:flex;align-items:center;gap:8px}
+.header-back{background:none;border:none;color:rgba(255,255,255,0.4);font-size:18px;cursor:pointer;padding:4px}
+.header-title{flex:1;font-size:13px;font-weight:600;color:rgba(255,255,255,0.7)}
+.header-title b{color:#E07A5F}
+.counter{font-size:12px;color:rgba(255,255,255,0.35);padding:3px 8px;border-radius:6px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);cursor:pointer}
+.progress-bar{margin:0 16px 6px;height:3px;background:rgba(255,255,255,0.06);border-radius:2px}
+.progress-fill{height:100%;background:#E07A5F;border-radius:2px;transition:width 0.3s}
+.section-badge{text-align:center;margin:0 16px 4px;font-size:10px;color:rgba(255,255,255,0.25)}
+
+.card-area{flex:1;display:flex;flex-direction:column;padding:0 16px;min-height:0;overflow:hidden}
+.card{flex:1;display:flex;flex-direction:column;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:18px;overflow:hidden}
+.q-section{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 22px;border-bottom:1px solid rgba(255,255,255,0.06);position:relative}
+.q-label{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;color:#E07A5F;margin-bottom:10px}
+.q-text{font-size:24px;font-weight:600;line-height:1.55;text-align:center;color:#fff}
+.q-text.small{font-size:19px}
+.speak-btn{display:inline-flex;align-items:center;gap:4px;margin-top:10px;padding:4px 12px;border-radius:100px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.5);font-size:10px;cursor:pointer}
+.speak-btn:active{background:rgba(255,255,255,0.12)}
+.a-section{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 22px;position:relative;cursor:pointer}
+.a-label{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;color:#F2CC8F;margin-bottom:10px}
+.a-text{font-size:24px;font-weight:600;line-height:1.55;text-align:center;color:#fff}
+.a-text.small{font-size:18px}
+.a-section.hidden-answer{cursor:pointer}
+.a-section.hidden-answer .a-label,.a-section.hidden-answer .a-text,.a-section.hidden-answer .speak-btn{visibility:hidden}
+.a-section.hidden-answer::after{content:'\30BF\30C3\30D7\3067\56DE\7B54\3092\8868\793A';position:absolute;font-size:12px;color:rgba(255,255,255,0.2)}
+.a-section.revealed .a-label,.a-section.revealed .a-text,.a-section.revealed .speak-btn{visibility:visible;animation:fadeUp 0.3s ease-out}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.history-mark{position:absolute;top:8px;right:12px;font-size:10px;padding:1px 6px}
+.history-mark.ok{color:rgba(82,183,136,0.5)}
+.history-mark.ng{color:rgba(239,71,111,0.5)}
+
+.controls{padding:8px 16px 12px;display:flex;flex-direction:column;gap:8px}
+.nav-row{display:flex;align-items:center;justify-content:center;gap:14px}
+.nav-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.4);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.15s}
+.nav-btn:active{background:rgba(255,255,255,0.1);transform:scale(0.92)}
+.nav-btn:disabled{opacity:0.2;pointer-events:none}
+.nav-btn svg{width:18px;height:18px}
+.judge-btn{width:50px;height:50px;border-radius:50%;border:2px solid;display:flex;align-items:center;justify-content:center;cursor:pointer;background:transparent;font-size:18px;font-weight:700;transition:all 0.15s}
+.judge-btn:active{transform:scale(1.12)}
+.judge-btn.wrong{border-color:rgba(239,71,111,0.4);color:#EF476F}
+.judge-btn.correct{border-color:rgba(82,183,136,0.4);color:#52B788}
+.judge-btn:disabled{opacity:0.2;pointer-events:none}
+.score-row{display:flex;justify-content:center;gap:20px}
+.score-item{display:flex;align-items:center;gap:4px}
+.score-dot{width:6px;height:6px;border-radius:50%}
+.score-num{font-size:11px;color:rgba(255,255,255,0.4)}
+
+@keyframes slideIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideInR{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+.card.anim-next{animation:slideIn 0.22s ease-out}
+.card.anim-prev{animation:slideInR 0.22s ease-out}
+
+/* Jump */
+.jump-modal{max-width:340px}
+.jump-title{font-size:13px;font-weight:600;margin-bottom:12px;color:rgba(255,255,255,0.7)}
+.jump-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;overflow-y:auto;padding:2px;-webkit-overflow-scrolling:touch}
+.jump-cell{height:40px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.5);font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .jump-cell.active{background:rgba(224,122,95,0.2);border-color:rgba(224,122,95,0.5);color:#E07A5F}
 .jump-cell.done{background:rgba(82,183,136,0.12);border-color:rgba(82,183,136,0.3);color:#52B788}
 .jump-cell.has-wrong{background:rgba(239,71,111,0.12);border-color:rgba(239,71,111,0.3);color:#EF476F}
-.jump-close{margin-top:12px;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.1);background:transparent;color:rgba(255,255,255,0.5);font-size:13px;cursor:pointer;font-family:'Noto Sans JP',sans-serif}
+.jump-close{margin-top:12px;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.1);background:transparent;color:rgba(255,255,255,0.5);font-size:13px;cursor:pointer;width:100%}
 
-.card-area{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 16px;gap:8px;min-height:0}
-.card-wrapper{perspective:1200px;width:100%;max-width:420px;height:220px;cursor:pointer}
-.card-inner{position:relative;width:100%;height:100%;transition:transform 0.5s cubic-bezier(0.4,0,0.2,1);transform-style:preserve-3d}
-.card-inner.flipped{transform:rotateY(180deg)}
-.card-face{position:absolute;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 22px;text-align:center}
-.card-front{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08)}
-.card-back{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);transform:rotateY(180deg)}
-.card-lang-label{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;margin-bottom:10px}
-.card-front .card-lang-label{color:#E07A5F}
-.card-back .card-lang-label{color:#F2CC8F}
-.card-text{font-size:20px;font-weight:600;line-height:1.5;color:#fff}
-.card-text.en{font-family:'DM Sans',sans-serif}
-.card-text.ja{font-family:'Noto Sans JP',sans-serif}
-.card-text.small{font-size:16px}
-.speak-btn{display:inline-flex;align-items:center;gap:4px;margin-top:10px;padding:5px 12px;border-radius:100px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.5);font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif}
-.tap-hint{font-size:10px;color:rgba(255,255,255,0.18)}
-.action-row{display:flex;gap:32px;align-items:center;min-height:52px}
-.action-btn{width:50px;height:50px;border-radius:50%;border:2px solid;display:flex;align-items:center;justify-content:center;cursor:pointer;background:transparent;font-size:18px;font-weight:700}
-.action-btn:active{transform:scale(1.15)}
-.action-btn.wrong{border-color:rgba(239,71,111,0.45);color:#EF476F}
-.action-btn.correct{border-color:rgba(82,183,136,0.45);color:#52B788}
-.action-row.hidden{visibility:hidden}
-.score-bar{padding:6px 16px;display:flex;justify-content:center;gap:24px}
-.score-item{display:flex;align-items:center;gap:4px}
-.score-dot{width:6px;height:6px;border-radius:50%}
-.score-num{font-family:'Space Mono',monospace;font-size:11px;color:rgba(255,255,255,0.4)}
-.auto-bar{display:none;padding:6px 16px;align-items:center;justify-content:center;gap:10px}
-.auto-bar.visible{display:flex}
-.auto-pause-btn{padding:6px 14px;border-radius:100px;border:1px solid rgba(224,122,95,0.4);background:rgba(224,122,95,0.1);color:#E07A5F;font-size:11px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:4px}
-.auto-timer-ring{position:relative;width:32px;height:32px}
-.auto-timer-ring svg{transform:rotate(-90deg)}
-.ring-bg{fill:none;stroke:rgba(255,255,255,0.06);stroke-width:3}
-.ring-fg{fill:none;stroke:#E07A5F;stroke-width:3;stroke-linecap:round}
-.auto-timer-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Space Mono',monospace;font-size:9px;color:rgba(255,255,255,0.5)}
-
-#result-screen{display:none;height:100%;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+/* Result */
+.result-overlay{z-index:50;background:rgba(10,10,26,0.95)}
 .result-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:32px 24px;text-align:center;max-width:360px;width:100%}
-.result-pct{font-size:42px;font-weight:700;font-family:'Space Mono',monospace;color:#E07A5F;margin-bottom:2px}
+.result-pct{font-size:42px;font-weight:700;color:#E07A5F;margin-bottom:2px}
 .result-sub{font-size:12px;color:rgba(255,255,255,0.45);margin-bottom:24px}
 .result-stats{display:flex;gap:16px;justify-content:center;margin-bottom:24px}
 .result-stat-num{font-size:20px;font-weight:700}
 .result-stat-label{font-size:9px;color:rgba(255,255,255,0.35);margin-top:2px}
 .result-divider{width:1px;background:rgba(255,255,255,0.1)}
-.result-btn{width:100%;padding:11px;border-radius:10px;border:none;font-size:13px;font-weight:600;cursor:pointer;font-family:'Noto Sans JP',sans-serif;margin-top:6px}
-.result-btn.primary{background:#E07A5F;color:#fff}
-.result-btn.retry{background:rgba(239,71,111,0.12);color:#EF476F;border:1px solid rgba(239,71,111,0.3)}
-.result-btn.secondary{background:transparent;color:rgba(255,255,255,0.5);border:1px solid rgba(255,255,255,0.1)}
-.retry-label{font-size:10px;color:rgba(255,255,255,0.3);margin-top:10px;margin-bottom:2px}
-@keyframes slideInRight{from{transform:translateX(40px);opacity:0}to{transform:translateX(0);opacity:1}}
-.animate-in{animation:slideInRight 0.25s cubic-bezier(0.4,0,0.2,1)}
+.rbtn{width:100%;padding:11px;border-radius:10px;border:none;font-size:13px;font-weight:600;cursor:pointer;margin-top:6px}
+.rbtn.primary{background:#E07A5F;color:#fff}
+.rbtn.retry{background:rgba(239,71,111,0.12);color:#EF476F;border:1px solid rgba(239,71,111,0.3)}
+.rbtn.secondary{background:transparent;color:rgba(255,255,255,0.5);border:1px solid rgba(255,255,255,0.1)}
+
+/* Confirm */
+.confirm-text{font-size:13px;color:rgba(255,255,255,0.7);margin-bottom:16px;text-align:center;line-height:1.6}
+.confirm-actions{display:flex;gap:8px}
+.confirm-btn{flex:1;padding:10px;border-radius:10px;border:none;font-size:13px;font-weight:600;cursor:pointer}
+.confirm-btn.yes{background:rgba(239,71,111,0.2);color:#EF476F;border:1px solid rgba(239,71,111,0.3)}
+.confirm-btn.no{background:transparent;color:rgba(255,255,255,0.4);border:1px solid rgba(255,255,255,0.1)}
 </style>
 </head>
 <body>
-<div id="menu-screen">
-<div class="menu-inner">
-<div class="menu-title">Ex.8 瞬間英作</div>
-<div class="menu-sub">不定詞と動名詞の組み合わせ（82文）</div>
-<div class="menu-section-label">Mode</div>
-<div class="menu-toggle-row">
-<div class="menu-toggle active" id="btn-mode-manual" onclick="setMode('manual')">Manual</div>
-<div class="menu-toggle" id="btn-mode-auto" onclick="setMode('auto')">Auto Play</div>
-</div>
-<div class="auto-settings" id="auto-settings">
-<div class="auto-row"><div class="auto-label">表面</div><div class="auto-val"><button onclick="adjustTime('front',-1)">−</button><span class="sec-num" id="auto-front-sec">5</span><button onclick="adjustTime('front',1)">+</button><span style="font-size:10px;color:rgba(255,255,255,0.3)">秒</span></div></div>
-<div class="auto-row"><div class="auto-label">裏面</div><div class="auto-val"><button onclick="adjustTime('back',-1)">−</button><span class="sec-num" id="auto-back-sec">5</span><button onclick="adjustTime('back',1)">+</button><span style="font-size:10px;color:rgba(255,255,255,0.3)">秒</span></div></div>
-</div>
-<div class="menu-section-label">Options</div>
-<div class="menu-toggle-row">
-<div class="menu-toggle" id="btn-shuffle" onclick="toggleShuffle()">Shuffle OFF</div>
-</div>
-<button class="start-btn" onclick="startPractice()">スタート</button>
+
+<!-- MENU -->
+<div class="screen active" id="scr-menu">
+<div class="menu-screen">
+  <div class="menu-header">
+    <div class="menu-logo">日常生活の表現</div>
+    <div class="menu-title">ドリル</div>
+    <div class="menu-sub" id="menu-sub"></div>
+  </div>
+  <div class="menu-grid" id="menu-grid"></div>
+  <div class="shuffle-row" onclick="toggleShuffle()">
+    <span class="shuffle-label">シャッフル</span>
+    <div class="sw" id="sw-shuffle"></div>
+  </div>
 </div>
 </div>
-<div id="practice-screen">
-<div class="prac-header">
-<button class="back-btn" onclick="goToMenu()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
-<div class="prac-header-info">
-<div class="prac-header-label" id="header-label">Ex.8 瞬間英作</div>
-<div class="progress-wrap" onclick="openJump()"><div class="progress-track"><div class="progress-fill" id="progress-fill"><div class="progress-thumb"></div><div class="progress-num" id="progress-num">1/82</div></div></div></div>
-</div>
-<div class="prac-counter" id="prac-counter" onclick="openJump()">1/82</div>
-</div>
-<div class="card-area">
-<div class="card-wrapper" onclick="flipCard()">
-<div class="card-inner" id="card-inner">
-<div class="card-face card-front"><div>
-<div class="card-lang-label" id="front-label">日本語</div>
-<div class="card-text ja" id="front-text"></div>
-<button class="speak-btn" id="front-speak" onclick="event.stopPropagation();speakFront()"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg> Speak</button>
-</div></div>
-<div class="card-face card-back"><div>
-<div class="card-lang-label" id="back-label">ENGLISH</div>
-<div class="card-text en" id="back-text"></div>
-<button class="speak-btn" id="back-speak" onclick="event.stopPropagation();speakBack()"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg> Speak</button>
-</div></div>
-</div></div>
-<div class="tap-hint" id="tap-hint">タップで答えを見る</div>
-<div class="action-row hidden" id="action-row">
-<button class="action-btn wrong" onclick="answerCard(false)">✕</button>
-<button class="action-btn correct" onclick="answerCard(true)">◯</button>
+
+<!-- SECTION SELECT -->
+<div class="overlay" id="ov-sec" onclick="if(event.target===this)closeSec()">
+<div class="modal">
+  <div class="sec-title" id="sec-title"></div>
+  <div class="sec-sub" id="sec-sub"></div>
+  <button class="sec-all" onclick="toggleAllSec()">すべて選択 / 解除</button>
+  <div class="sec-list" id="sec-list"></div>
+  <div class="sec-actions">
+    <button class="sec-btn cancel" onclick="closeSec()">キャンセル</button>
+    <button class="sec-btn ok" id="sec-ok" onclick="confirmSec()">次へ</button>
+  </div>
 </div>
 </div>
-<div class="score-bar" id="score-bar">
-<div class="score-item"><div class="score-dot" style="background:#52B788"></div><span class="score-num" id="score-correct">0</span></div>
-<div class="score-item"><div class="score-dot" style="background:#EF476F"></div><span class="score-num" id="score-wrong">0</span></div>
-</div>
-<div class="auto-bar" id="auto-bar">
-<div class="auto-timer-ring"><svg width="32" height="32" viewBox="0 0 40 40"><circle class="ring-bg" cx="20" cy="20" r="17"/><circle class="ring-fg" id="ring-fg" cx="20" cy="20" r="17" stroke-dasharray="106.81" stroke-dashoffset="0"/></svg><div class="auto-timer-text" id="timer-text">5</div></div>
-<button class="auto-pause-btn" onclick="toggleAutoPause()"><svg id="pause-icon" width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg><svg id="play-icon" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="display:none"><polygon points="5 3 19 12 5 21 5 3"/></svg><span id="pause-label">一時停止</span></button>
-</div>
-</div>
-<div class="jump-overlay" id="jump-overlay" onclick="if(event.target===this)closeJump()">
-<div class="jump-modal">
-<div class="jump-modal-title">問題にジャンプ</div>
-<div class="jump-grid" id="jump-grid"></div>
-<button class="jump-close" onclick="closeJump()">閉じる</button>
+
+<!-- MODE SELECT -->
+<div class="overlay" id="ov-mode" onclick="if(event.target===this)closeMode()">
+<div class="modal" style="max-width:320px">
+  <div class="mode-title" id="mode-title"></div>
+  <div id="mode-body"></div>
 </div>
 </div>
-<div id="result-screen">
+
+<!-- CONFIRM -->
+<div class="overlay" id="ov-confirm" onclick="if(event.target===this)closeConfirm()">
+<div class="modal" style="max-width:300px;padding:24px">
+  <div class="confirm-text" id="confirm-text"></div>
+  <div class="confirm-actions">
+    <button class="confirm-btn no" onclick="closeConfirm()">キャンセル</button>
+    <button class="confirm-btn yes" id="confirm-yes">リセット</button>
+  </div>
+</div>
+</div>
+
+<!-- PRACTICE -->
+<div class="screen" id="scr-practice">
+<div class="practice-screen">
+  <div class="header">
+    <button class="header-back" onclick="backToMenu()">◀</button>
+    <div class="header-title" id="hdr-title"></div>
+    <div class="counter mono" id="counter" onclick="openJump()"></div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  <div class="section-badge" id="section-badge"></div>
+  <div class="card-area">
+    <div class="card" id="card">
+      <div class="q-section">
+        <div class="q-label">日本語</div>
+        <div class="q-text" id="q-text"></div>
+        <button class="speak-btn" onclick="speakJa()">▶ 読み上げ</button>
+        <div class="history-mark" id="q-hist"></div>
+      </div>
+      <div class="a-section hidden-answer" id="a-section" onclick="revealAnswer()">
+        <div class="a-label">ENGLISH</div>
+        <div class="a-text" id="a-text"></div>
+        <button class="speak-btn" onclick="event.stopPropagation();speakEn()">▶ Speak</button>
+      </div>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="nav-row">
+      <button class="nav-btn" id="btn-prev" onclick="goPrev()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button class="judge-btn wrong" id="btn-wrong" onclick="judge(false)">✕</button>
+      <button class="judge-btn correct" id="btn-ok" onclick="judge(true)">◯</button>
+      <button class="nav-btn" id="btn-next" onclick="goNext()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+    <div class="score-row">
+      <div class="score-item"><div class="score-dot" style="background:#52B788"></div><span class="score-num mono" id="s-ok">0</span></div>
+      <div class="score-item"><div class="score-dot" style="background:#EF476F"></div><span class="score-num mono" id="s-ng">0</span></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- JUMP -->
+<div class="overlay" id="ov-jump" onclick="if(event.target===this)closeJump()">
+<div class="modal jump-modal">
+  <div class="jump-title">問題にジャンプ</div>
+  <div class="jump-grid" id="jump-grid"></div>
+  <button class="jump-close" onclick="closeJump()">閉じる</button>
+</div>
+</div>
+
+<!-- RESULT -->
+<div class="overlay result-overlay" id="ov-result">
 <div class="result-card">
-<div class="result-pct" id="result-pct">0%</div>
-<div class="result-sub" id="result-sub"></div>
-<div class="result-stats">
-<div><div class="result-stat-num" style="color:#52B788" id="result-correct">0</div><div class="result-stat-label">Correct</div></div>
-<div class="result-divider"></div>
-<div><div class="result-stat-num" style="color:#EF476F" id="result-wrong">0</div><div class="result-stat-label">Wrong</div></div>
-</div>
-<button class="result-btn primary" onclick="startPractice()">もう一度（全問）</button>
-<div class="retry-label" id="retry-label"></div>
-<button class="result-btn retry" id="retry-wrong-btn" onclick="retryWrong()">❌ だけ再チャレンジ (<span id="retry-count">0</span>問)</button>
-<button class="result-btn secondary" style="margin-top:8px" onclick="goToMenu()">メニューに戻る</button>
+  <div class="result-pct mono" id="r-pct"></div>
+  <div class="result-sub" id="r-sub"></div>
+  <div class="result-stats">
+    <div><div class="result-stat-num" style="color:#52B788" id="r-ok">0</div><div class="result-stat-label">Correct</div></div>
+    <div class="result-divider"></div>
+    <div><div class="result-stat-num" style="color:#EF476F" id="r-ng">0</div><div class="result-stat-label">Wrong</div></div>
+  </div>
+  <button class="rbtn primary" onclick="restartFromResult()">もう一度</button>
+  <button class="rbtn retry" id="r-retry" onclick="retryWrongFromResult()">❌ だけ再チャレンジ (<span id="r-retry-n">0</span>問)</button>
+  <button class="rbtn secondary" style="margin-top:8px" onclick="backToMenu()">メニューに戻る</button>
 </div>
 </div>
 
 <script>
-var phrases=[{"ja": "今朝ラジオを消すのを忘れた。", "en": "I forgot to turn off the radio this morning."}, {"ja": "息子は去年大学に通うのをやめた。", "en": "My son stopped going to university last year."}, {"ja": "この会社で働くのは楽しい。", "en": "I enjoy working for this company."}, {"ja": "毎朝歯は磨かなきゃ。", "en": "I need to brush my teeth every morning."}, {"ja": "今年は英語の勉強を始めなきゃ。", "en": "I need to start studying English this year."}, {"ja": "彼は髪をセットし始めた。", "en": "He started to do his hair."}, {"ja": "今朝植物に水をやるのを忘れた。", "en": "I forgot to water the plants this morning."}, {"ja": "電車で席に座るのは好きじゃなかった。", "en": "I didn't like sitting on a seat in the train."}, {"ja": "毎晩妻との散歩を楽しむ。", "en": "I enjoy taking a walk with my wife every night."}, {"ja": "顔を洗うのは後回しにした。", "en": "I put off washing my face."}, {"ja": "義父との会話を楽しもうとした。", "en": "I tried to enjoy talking with my father-in-law."}, {"ja": "彼女はその映画を好きになり始めた。", "en": "She started to like that movie."}, {"ja": "仕事の後はシャワーを浴びたい。", "en": "I want to take a shower after work."}, {"ja": "朝、東京駅に到着する必要があった。", "en": "I needed to get to Tokyo Station in the morning."}, {"ja": "その会社は画像を加工したことを認め始めた。", "en": "That company started to admit processing pictures."}, {"ja": "父は去年タバコをやめた。", "en": "My father quit smoking last year."}, {"ja": "ここで街の景色を見るのが好きだった。", "en": "I liked seeing the city view from here."}, {"ja": "彼女は爪の手入れが好きだ。", "en": "She likes to do her nails."}, {"ja": "いつか留学したい。", "en": "I want to study abroad sometime."}, {"ja": "彼はいつも私に会うのを避けようとする。", "en": "He always tries to avoid seeing me."}, {"ja": "今朝新聞を読むのを忘れた。", "en": "I forgot to read the newspaper this morning."}, {"ja": "テレビを見ることにした。", "en": "I decided to watch TV."}, {"ja": "母は植物に水をやり始めた。", "en": "My mother started to water the plants."}, {"ja": "ミスを犯したことは認めたくない。", "en": "I don't want to admit making a mistake."}, {"ja": "妹は嘘をついたことを認めた。", "en": "My sister admitted telling a lie."}, {"ja": "息子はペットに餌をやるのが好きだ。", "en": "My son likes to feed his pet."}, {"ja": "彼は夜遅くテレビを見るのをやめようとしている。", "en": "He tries to stop watching TV late at night."}, {"ja": "散歩したいな。", "en": "I want to take a walk."}, {"ja": "弟は昨晩外出する必要があった。", "en": "My brother needed to go out last night."}, {"ja": "彼女に会うのは諦めることにした。", "en": "I decided to give up seeing her."}, {"ja": "先週は仕事に行きたくなかった。", "en": "I didn't want to go to work last week."}, {"ja": "朝、電車には乗らないことにした。", "en": "I decided not to take a train in the morning."}, {"ja": "海外で車は運転しないことにした。", "en": "I decided not to drive a car abroad."}, {"ja": "彼は服装に気をつけ始めた。", "en": "He started to be careful about his clothes."}, {"ja": "上司がメールをチェックし始めた。", "en": "My boss started to check his email."}, {"ja": "毎朝書類は作りたくない。", "en": "I don't want to make documents every morning."}, {"ja": "契約書にサインしたくない。", "en": "I don't want to sign contracts."}, {"ja": "海外生活を諦める必要があった。", "en": "I needed to give up living abroad."}, {"ja": "昨日ここで母を待つ必要があった。", "en": "I needed to wait for my mother here yesterday."}, {"ja": "知らない人と話すのは好きじゃない。", "en": "I don't like talking to people I don't know."}, {"ja": "コピーをとるのを後回しにする必要があった。", "en": "I needed to put off making copies."}, {"ja": "いつか彼に会いたい。", "en": "I want to meet him sometime."}, {"ja": "昨日の朝、顧客に電話をかけるのを忘れた。", "en": "I forgot to call the client yesterday morning."}, {"ja": "今年は妻にプレゼントを贈ることにした。", "en": "I decided to give my wife a present this year."}, {"ja": "彼女がくれた指輪を探すのは諦めた。", "en": "I gave up looking for the ring she gave me."}, {"ja": "行動には気をつけるようにしている。", "en": "I try to be careful about what I do."}, {"ja": "弟に昨日何が起きたかを伝えたい。", "en": "I want to tell my brother what happened yesterday."}, {"ja": "息子は、私に彼の絵を見せるのが好きだ。", "en": "My son likes to show me his pictures."}, {"ja": "その車は右に曲がり始めた。", "en": "That car started to turn right."}, {"ja": "風邪はひきたくない。", "en": "I don't want to catch a cold."}, {"ja": "娘はその会社に入るのを諦めた。", "en": "My daughter gave up joining that company."}, {"ja": "電話に出るのは好きじゃない。", "en": "I don't like answering the phone."}, {"ja": "ここで左に曲がらなきゃ。", "en": "I need to turn left here."}, {"ja": "同僚はどこかへ車を駐車しようとした。", "en": "My colleague tried to park the car somewhere."}, {"ja": "友人はコンビニで働くことにした。", "en": "My friend decided to work at a convenience store."}, {"ja": "新入社員たちは会議に出席し始めた。", "en": "The new employees started to attend the meeting."}, {"ja": "プレゼンをするのは好きじゃない。", "en": "I don't like making presentations."}, {"ja": "食べ物に気をつけなきゃ。", "en": "I need to be careful about food."}, {"ja": "英語の勉強が楽しくなってきた（楽しみ始めた）。", "en": "I started to enjoy studying English."}, {"ja": "Amazonで本を注文するのを忘れた。", "en": "I forgot to order a book on Amazon."}, {"ja": "データを添付するのを忘れないようにする。", "en": "I try not to forget to attach data."}, {"ja": "毎日寝坊しないようにする。", "en": "I try not to oversleep every day."}, {"ja": "彼はお酒を飲んだことを認めなかった。", "en": "He didn't admit drinking alcohol."}, {"ja": "朝はラジオを聴くことにした。", "en": "I decided to listen to the radio in the morning."}, {"ja": "会社に行きたくない。", "en": "I don't want to go to work."}, {"ja": "海外で働くのを諦めたくない。", "en": "I don't want to give up working abroad."}, {"ja": "昔買った服は着ないことにした。", "en": "I decided not to wear the clothes I bought a long time ago."}, {"ja": "自転車に乗るのは好きじゃない。", "en": "I don't like riding a bike."}, {"ja": "彼はそのお金を盗んだことを認めた。", "en": "He admitted stealing the money."}, {"ja": "彼はミスを犯したことを認めることにした。", "en": "He decided to admit making a mistake."}, {"ja": "会議に遅れないようにする。", "en": "I try not to be late for the meeting."}, {"ja": "彼とは話さないようにしている。", "en": "I try not to talk to him."}, {"ja": "彼女は言葉に気をつけることにした。", "en": "She decided to be careful about her words."}, {"ja": "その会社で働くのをやめる必要はなかった。", "en": "I didn't need to quit working for the company."}, {"ja": "彼はタバコをやめようとした。", "en": "He tried to quit smoking."}, {"ja": "息子にSwitch（ゲーム機）はあげないことにした。", "en": "I decided not to give my son a Switch."}, {"ja": "彼女は放課後弟を探し始めた。", "en": "She started to look for her brother after school."}, {"ja": "夫は会社をやめたことを認めた。", "en": "My husband admitted quitting the company."}, {"ja": "今年は家の修理に取り組むことにした。", "en": "I decided to work on repairing the house this year."}, {"ja": "いつでも書類を保存するようにしている。", "en": "I always try to save documents."}, {"ja": "車の運転を避けるようになった。", "en": "I started to avoid driving a car."}, {"ja": "彼は人々の注目を集めようとするのをやめた。", "en": "He quit trying to get people's attention."}];
-var currentPhrases=[],phraseIndex=0,flipped=false;
-var scoreCorrect=0,scoreWrong=0,wrongItems=[],isRetryMode=false;
-var doShuffle=false,autoMode=false,autoFrontSec=5,autoBackSec=5,autoPaused=false,autoTimerId=null,autoCountdownId=null;
-var phraseStatus=[];
+// ===== DATA =====
+var DB=[{"id": "Ex.1", "sections": [{"title": "日常動詞フレーズ", "items": [{"ja": "目覚める / 起床する", "en": "wake up / get up"}, {"ja": "寝坊する", "en": "oversleep"}, {"ja": "アラームを止める", "en": "turn off the alarm"}, {"ja": "カーテンを開ける", "en": "open the curtains"}, {"ja": "カーテンを閉じる", "en": "close the curtains"}, {"ja": "窓を開ける", "en": "open the window"}, {"ja": "窓を閉める", "en": "close the window"}, {"ja": "エアコンをつける", "en": "turn on the AC"}, {"ja": "ベッドから出る", "en": "get out of bed"}, {"ja": "ベッドに入る", "en": "get into bed"}, {"ja": "布団を畳む", "en": "fold the futon"}, {"ja": "布団を出す", "en": "lay out the futon"}, {"ja": "布団に入る", "en": "get into the futon"}, {"ja": "照明をつける", "en": "turn on the light"}, {"ja": "照明を消す", "en": "turn off the light"}, {"ja": "椅子に座る", "en": "sit on a chair"}, {"ja": "ソファに座る", "en": "sit on a sofa"}, {"ja": "お手洗いに行く", "en": "go to the bathroom"}, {"ja": "手を洗う", "en": "wash my hands"}, {"ja": "うがいをする", "en": "gargle"}, {"ja": "顔を洗う", "en": "wash my face"}, {"ja": "歯を磨く", "en": "brush my teeth"}, {"ja": "お化粧をする", "en": "do my makeup"}, {"ja": "髭を剃る", "en": "shave my beard"}, {"ja": "シャワーを浴びる", "en": "take a shower"}, {"ja": "湯船に浸かる", "en": "soak in the bath"}, {"ja": "髪を乾かす", "en": "dry my hair"}, {"ja": "髪をセットする", "en": "do my hair"}, {"ja": "パックをする", "en": "apply a face mask"}, {"ja": "着替える", "en": "change clothes"}, {"ja": "寝巻きに着替える", "en": "change into pajamas"}, {"ja": "スリッパを履く", "en": "put on slippers"}, {"ja": "ベルトを締める", "en": "fasten my belt"}, {"ja": "コート/ジャケットを着る", "en": "put on a coat/jacket"}, {"ja": "コート/ジャケットを脱ぐ", "en": "take off a coat/jacket"}, {"ja": "靴を履く", "en": "put on shoes"}, {"ja": "仕事に行く", "en": "go to work"}, {"ja": "PCを起動する", "en": "turn on the PC"}, {"ja": "PCをシャットダウンする", "en": "shut down the PC"}, {"ja": "タイムカードを切る", "en": "punch in/out"}, {"ja": "遅れる", "en": "be late"}, {"ja": "Aで働く", "en": "work at A"}, {"ja": "メールをチェックする", "en": "check my email"}, {"ja": "LINEをチェックする", "en": "check LINE"}, {"ja": "会議に出る", "en": "attend a meeting"}, {"ja": "プレゼンする", "en": "make presentations"}, {"ja": "データを添付する", "en": "attach data"}, {"ja": "画像を加工する", "en": "process pictures"}, {"ja": "文書を保存する", "en": "save documents"}, {"ja": "コピーをとる", "en": "make copies"}, {"ja": "書類作成する", "en": "make documents"}, {"ja": "契約書にサインする", "en": "sign contracts"}, {"ja": "Aに取り組む", "en": "work on A"}, {"ja": "帰宅する", "en": "go home"}, {"ja": "歩く / 走る", "en": "walk / run"}, {"ja": "自転車に乗る", "en": "ride a bike"}, {"ja": "電車/バスを待つ", "en": "wait for the train/bus"}, {"ja": "電車/バス/タクシーを使う", "en": "take a train/bus/taxi"}, {"ja": "電車/バス/飛行機に乗る", "en": "get on a train/bus/plane"}, {"ja": "車/タクシーに乗る", "en": "get in a car/taxi"}, {"ja": "席に座る", "en": "sit on the seat"}, {"ja": "車を運転する", "en": "drive a car"}, {"ja": "右/左に曲がる", "en": "turn right/left"}, {"ja": "Aに到着する", "en": "get to A"}, {"ja": "駐車する", "en": "park the car"}, {"ja": "車で人を送る", "en": "drop someone off"}, {"ja": "車で人を迎えに行く", "en": "pick someone up"}, {"ja": "Aを待つ", "en": "wait for A"}, {"ja": "Aと会う", "en": "meet/see A"}, {"ja": "Aと話す", "en": "talk to/with A"}, {"ja": "Aに電話する", "en": "call A"}, {"ja": "電話に出る", "en": "answer the phone"}, {"ja": "Aを探す", "en": "look for A"}, {"ja": "Aについて尋ねる", "en": "ask about A"}, {"ja": "A（人）にBを送る", "en": "send A B (B to A)"}, {"ja": "A（人）にBをあげる", "en": "give A B (B to A)"}, {"ja": "A（人）にBを伝える", "en": "tell A B (B to A)"}, {"ja": "A（人）にBを見せる", "en": "show A B (B to A)"}, {"ja": "ラジオを聞く", "en": "listen to the radio"}, {"ja": "テレビをつける", "en": "turn on the TV"}, {"ja": "テレビを見る", "en": "watch TV"}, {"ja": "動画/映画を見る", "en": "watch a video/movie"}, {"ja": "ゲームで遊ぶ", "en": "play games"}, {"ja": "本を読む", "en": "read a book"}, {"ja": "新聞を読む", "en": "read the newspaper"}, {"ja": "冷蔵庫を開ける", "en": "open the fridge"}, {"ja": "調理する", "en": "cook"}, {"ja": "食事を注文する", "en": "order food"}, {"ja": "朝食をとる", "en": "have breakfast"}, {"ja": "昼食をとる", "en": "have lunch"}, {"ja": "夕食をとる", "en": "have dinner"}, {"ja": "コーヒー/お茶を飲む", "en": "drink coffee/tea"}, {"ja": "お酒を飲む", "en": "drink alcohol"}, {"ja": "タバコを吸う", "en": "smoke a cigarette"}, {"ja": "食器を洗う", "en": "wash the dishes"}, {"ja": "掃除をする", "en": "clean up"}, {"ja": "洗濯機を回す", "en": "run the washing machine"}, {"ja": "洗濯物を干す", "en": "hang the laundry"}, {"ja": "洗濯物を畳む", "en": "fold the laundry"}, {"ja": "スマホを充電する", "en": "charge the phone"}, {"ja": "植物に水をやる", "en": "water the plants"}, {"ja": "ペットに餌をやる", "en": "feed my pet"}, {"ja": "SNSをチェックする", "en": "check social media"}, {"ja": "SNSに投稿する", "en": "post on social media"}, {"ja": "外出する", "en": "go out"}, {"ja": "散歩する", "en": "take a walk"}, {"ja": "イヤホンをつける", "en": "put on earphones"}, {"ja": "音楽を流す", "en": "play music"}, {"ja": "フィットネスバイクを漕ぐ", "en": "ride a fitness bike"}, {"ja": "トレッドミルで走る", "en": "run on a treadmill"}, {"ja": "ウェイトレをする", "en": "do weight training"}, {"ja": "ストレッチをする", "en": "stretch"}, {"ja": "ヨガ/ピラティスをする", "en": "do yoga/Pilates"}, {"ja": "瞑想する", "en": "meditate"}, {"ja": "風邪を引く", "en": "catch a cold"}, {"ja": "Aに気をつけている", "en": "be careful about A"}, {"ja": "単語を1セット覚える", "en": "learn a set of vocabulary"}, {"ja": "問題集を解く", "en": "work on a workbook"}, {"ja": "音読をする", "en": "read aloud"}, {"ja": "日常生活の表現をする", "en": "do pattern practice"}, {"ja": "Overlappingをする", "en": "do overlapping"}, {"ja": "Shadowingをする", "en": "do shadowing"}]}], "total": 122}, {"id": "Ex.2", "sections": [{"title": "副詞を加えて瞬間英作", "items": [{"ja": "彼女はいつも朝顔を洗う。", "en": "She always washes her face in the morning."}, {"ja": "息子はいつもペットに餌をやる。", "en": "My son always feeds his pet."}, {"ja": "妻はたいてい朝食の後に食器を洗う。", "en": "My wife usually washes the dishes after breakfast."}, {"ja": "父はたいてい電車で通勤する。", "en": "My father usually takes a train to work."}, {"ja": "彼はよく会議でプレゼンをする。", "en": "He often makes presentations at meetings."}, {"ja": "母はよく散歩をする。", "en": "My mother often takes a walk."}, {"ja": "彼女は今朝早く起きた。", "en": "She woke up early this morning."}, {"ja": "上司は昨日早く帰宅した。", "en": "My boss went home early yesterday."}, {"ja": "弟は昨晩遅くまでゲームで遊んだ。", "en": "My brother played games late last night."}, {"ja": "同僚は今朝遅く出社した。", "en": "My colleague came to work late this morning."}, {"ja": "彼は今朝寝坊した。", "en": "He overslept this morning."}, {"ja": "娘は今朝カーテンを開けた。", "en": "My daughter opened the curtains this morning."}, {"ja": "彼女は朝シャワーを浴びる。", "en": "She takes a shower in the morning."}, {"ja": "父は朝コーヒーを飲む。", "en": "My father drinks coffee in the morning."}, {"ja": "彼は夜ラジオを聴く。", "en": "He listens to the radio at night."}, {"ja": "母は夜ストレッチをする。", "en": "My mother stretches at night."}, {"ja": "友人は先週新しい靴を買った。", "en": "My friend bought new shoes last week."}, {"ja": "同僚は先週契約書にサインした。", "en": "My colleague signed contracts last week."}, {"ja": "彼女は今週書類を作成している。", "en": "She is making documents this week."}, {"ja": "上司は今週メールをたくさんチェックしている。", "en": "My boss is checking a lot of emails this week."}, {"ja": "彼は来週出張で飛行機に乗る。", "en": "He will get on a plane for a business trip next week."}, {"ja": "妻は来週友達に会う。", "en": "My wife will meet her friend next week."}, {"ja": "彼女は仕事後にヨガをする。", "en": "She does yoga after work."}, {"ja": "同僚は仕事後にお酒を飲む。", "en": "My colleague drinks alcohol after work."}, {"ja": "息子は放課後にサッカーをする。", "en": "My son plays soccer after school."}, {"ja": "娘は放課後に本を読む。", "en": "My daughter reads a book after school."}, {"ja": "彼は毎朝妻と散歩する。", "en": "He takes a walk with his wife every morning."}, {"ja": "母は昨日友達と買い物に出かけた。", "en": "My mother went out with her friend yesterday."}, {"ja": "彼女はその会社で働いている。", "en": "She works at that company."}, {"ja": "友人はカフェで問題集を解いた。", "en": "My friend worked on a workbook at the café."}, {"ja": "弟は自分の部屋で音楽を流している。", "en": "My brother is playing music in his room."}, {"ja": "彼女は台所で料理をしている。", "en": "She is cooking in the kitchen."}, {"ja": "彼は毎朝ここでバスを待つ。", "en": "He waits for the bus here every morning."}, {"ja": "同僚はここで顧客と会った。", "en": "My colleague met the client here."}, {"ja": "彼女はそこで英語を勉強した。", "en": "She studied English there."}, {"ja": "父はそこに車を駐車した。", "en": "My father parked the car there."}, {"ja": "彼はどこかに鍵を置いた。", "en": "He put his keys somewhere."}, {"ja": "娘はどこかへ散歩に出かけた。", "en": "My daughter went somewhere for a walk."}, {"ja": "彼女はどこでもSNSをチェックする。", "en": "She checks social media anywhere."}, {"ja": "息子はどこでも本を読む。", "en": "My son reads a book anywhere."}, {"ja": "彼はどこに行ってもイヤホンをつけている。", "en": "He puts on earphones everywhere he goes."}, {"ja": "彼女はあらゆるところで写真を撮る。", "en": "She takes pictures everywhere."}, {"ja": "彼女はいつかそのアーティストに会いたがっている。", "en": "She wants to see that artist sometime."}, {"ja": "友人はいつか海外で働きたがっている。", "en": "My friend wants to work abroad sometime."}, {"ja": "弟はいつか自分の車を運転したがっている。", "en": "My brother wants to drive his own car someday."}, {"ja": "娘はいつか留学したがっている。", "en": "My daughter wants to study abroad someday."}, {"ja": "彼はいつでも電話に出る。", "en": "He answers the phone anytime."}, {"ja": "母はいつでも相談に乗ってくれる。", "en": "My mother talks with me anytime."}, {"ja": "彼女は海外で英語を勉強した。", "en": "She studied English abroad."}, {"ja": "上司は先月海外に出張した。", "en": "My boss traveled abroad last month."}, {"ja": "彼は海外で3年間働いた。", "en": "He worked overseas for three years."}, {"ja": "友人は海外から手紙を送ってきた。", "en": "My friend sent me a letter from overseas."}]}], "total": 52}, {"id": "Ex.3", "sections": [{"title": "意志・推量（現実）will/won't", "items": [{"ja": "今夜は早く寝るつもりだ。", "en": "I will go to bed early tonight."}, {"ja": "彼は来月海外に出張するだろう。", "en": "He will travel abroad next month."}, {"ja": "彼女は明日その会議に出るつもりだ。", "en": "She will attend the meeting tomorrow."}, {"ja": "今日はお酒を飲まないつもりだ。", "en": "I won't drink alcohol today."}, {"ja": "彼は今週は残業しないだろう。", "en": "He won't work late this week."}, {"ja": "母は明日は料理をしないつもりだ。", "en": "My mother won't cook tomorrow."}]}, {"title": "意志・推量（想像）would/wouldn't", "items": [{"ja": "時間があれば、散歩するだろう。", "en": "I would take a walk if I had time."}, {"ja": "彼なら毎朝ジョギングするだろう。", "en": "He would run every morning."}, {"ja": "彼女ならその契約書にサインするだろう。", "en": "She would sign the contract."}, {"ja": "私ならそんな夜遅くに外出しないだろう。", "en": "I wouldn't go out that late at night."}, {"ja": "彼ならその仕事を後回しにしないだろう。", "en": "He wouldn't put off that work."}, {"ja": "妻なら知らない人に電話しないだろう。", "en": "My wife wouldn't call a stranger."}]}, {"title": "能力・可能（現実）can/can't", "items": [{"ja": "ここから駅まで歩いて行ける。", "en": "I can walk to the station from here."}, {"ja": "息子はもう自転車に乗れる。", "en": "My son can ride a bike now."}, {"ja": "彼女は英語でプレゼンができる。", "en": "She can make presentations in English."}, {"ja": "今日は会議に出られない。", "en": "I can't attend the meeting today."}, {"ja": "弟はまだ車を運転できない。", "en": "My brother can't drive a car yet."}, {"ja": "彼女は今週髪をセットする時間がない。", "en": "She can't do her hair this week."}]}, {"title": "能力・可能（想像）could/couldn't", "items": [{"ja": "その気になればもっと早く起きられた。", "en": "I could wake up earlier if I wanted to."}, {"ja": "彼はその気になれば毎日音読できた。", "en": "He could read aloud every day if he wanted to."}, {"ja": "母はその気になれば海外で暮らせた。", "en": "My mother could live abroad if she wanted to."}, {"ja": "昨日はどうしても早く寝られなかった。", "en": "I couldn't go to bed early yesterday."}, {"ja": "彼はどうしてもタバコをやめられなかった。", "en": "He couldn't quit smoking."}, {"ja": "娘はどうしてもアラームを止められなかった。", "en": "My daughter couldn't turn off the alarm."}]}, {"title": "義務 must/must not", "items": [{"ja": "食べ物に気をつけなければ。", "en": "I must be careful about food."}, {"ja": "彼は健康のために毎朝歩くべきだ。", "en": "He must walk every morning for his health."}, {"ja": "彼女は今日中にそのデータを保存すべきだ。", "en": "She must save the data today."}, {"ja": "会議に遅れてはいけない。", "en": "I must not be late for the meeting."}, {"ja": "彼は仕事中にゲームで遊ぶべきではない。", "en": "He must not play games at work."}, {"ja": "息子は夜遅くまでテレビを見るべきではない。", "en": "My son must not watch TV late at night."}]}, {"title": "助言 should/shouldn't", "items": [{"ja": "スマホを充電した方がいい。", "en": "I should charge my phone."}, {"ja": "彼は寝る前にストレッチをした方がいい。", "en": "He should stretch before going to bed."}, {"ja": "彼女はもっとメールをチェックした方がいい。", "en": "She should check her email more often."}, {"ja": "夜遅くにコーヒーを飲まない方がいい。", "en": "I shouldn't drink coffee late at night."}, {"ja": "彼はSNSに投稿しない方がいい。", "en": "He shouldn't post on social media."}, {"ja": "同僚は会議中にスマホを見ない方がいい。", "en": "My colleague shouldn't look at his phone during the meeting."}]}, {"title": "可能性 might/may", "items": [{"ja": "来週は出張で大阪に行くかもしれない。", "en": "I might go to Osaka on a business trip next week."}, {"ja": "彼は今夜遅くまで仕事をするかもしれない。", "en": "He might work late tonight."}, {"ja": "上司は明日の会議でプレゼンをするかもしれない。", "en": "My boss might make a presentation at tomorrow's meeting."}, {"ja": "今夜は夕食を作らないかもしれない。", "en": "I might not cook dinner tonight."}, {"ja": "彼女は明日出社しないかもしれない。", "en": "She might not come to work tomorrow."}, {"ja": "父は今年は海外旅行に行かないかもしれない。", "en": "My father might not travel overseas this year."}, {"ja": "風邪をひくかもしれない。", "en": "I may catch a cold."}, {"ja": "彼は来月新しい仕事を探すかもしれない。", "en": "He may look for a new job next month."}, {"ja": "妻は週末に友達と買い物に行くかもしれない。", "en": "My wife may go shopping with her friend this weekend."}, {"ja": "今週末は洗濯をしないかもしれない。", "en": "I may not do the laundry this weekend."}, {"ja": "彼は今日は電車に乗らないかもしれない。", "en": "He may not take a train today."}, {"ja": "娘は今夜は勉強しないかもしれない。", "en": "My daughter may not study tonight."}]}], "total": 48}, {"id": "Ex.4", "sections": [{"title": "不定詞パターン", "items": [{"ja": "シャワーを浴びたい。", "en": "I want to take a shower."}, {"ja": "今日は早く帰宅したい。", "en": "I want to go home early today."}, {"ja": "いつか海外で働きたい。", "en": "I want to work abroad someday."}, {"ja": "息子は新しい靴を履きたがっている。", "en": "My son wants to put on new shoes."}, {"ja": "散歩したくない。", "en": "I don't want to take a walk."}, {"ja": "彼女は会議に出たくない。", "en": "She doesn't want to attend the meeting."}, {"ja": "髪をセットしたいですか？", "en": "Do you want to do your hair?"}, {"ja": "彼はコーヒーを飲みたいですか？", "en": "Does he want to drink coffee?"}, {"ja": "今年はそのプロジェクトに取り組みたい。", "en": "I want to work on that project this year."}, {"ja": "先生にその写真を見せたい。", "en": "I want to show my teacher the picture."}, {"ja": "いつかその歌手に会いたい。", "en": "I want to meet that singer someday."}, {"ja": "毎朝歯を磨かなきゃ。", "en": "I need to brush my teeth every morning."}, {"ja": "スマホを充電しなきゃ。", "en": "I need to charge my phone."}, {"ja": "書類を作成しなきゃ。", "en": "I need to make documents."}, {"ja": "彼女はメールをチェックしなきゃ。", "en": "She needs to check her email."}, {"ja": "洗濯機を回す必要はない。", "en": "I don't need to run the washing machine."}, {"ja": "今日コピーをとる必要はない。", "en": "I don't need to make copies today."}, {"ja": "駐車する必要がありますか？", "en": "Do you need to park the car?"}, {"ja": "彼は契約書にサインする必要がありますか？", "en": "Does he need to sign the contract?"}, {"ja": "朝9時までに東京駅に到着しなきゃ。", "en": "I need to get to Tokyo Station by 9 a.m."}, {"ja": "鍵を探さなきゃ。", "en": "I need to look for my keys."}, {"ja": "上司にデータを送らなきゃ。", "en": "I need to send my boss the data."}, {"ja": "今日中に顧客に電話しなきゃ。", "en": "I need to call the client today."}, {"ja": "朝食をとらなきゃ。", "en": "I have to have breakfast."}, {"ja": "データを添付しなきゃ。", "en": "I have to attach the data."}, {"ja": "息子は毎朝着替えなきゃいけない。", "en": "My son has to change clothes every morning."}, {"ja": "今日は仕事に行かなくていい。", "en": "I don't have to go to work today."}, {"ja": "彼はエアコンをつけなくていい。", "en": "He doesn't have to turn on the AC."}, {"ja": "電車を待たなきゃいけませんか？", "en": "Do you have to wait for the train?"}, {"ja": "彼女は上司に電話しなきゃいけませんか？", "en": "Does she have to call her boss?"}, {"ja": "朝コーヒーを飲むのが好きだ。", "en": "I like to drink coffee in the morning."}, {"ja": "音楽を流すのが好きだ。", "en": "I like to play music."}, {"ja": "息子はペットに餌をやるのが好きだ。", "en": "My son likes to feed his pet."}, {"ja": "妻は散歩するのが好きだ。", "en": "My wife likes to take a walk."}, {"ja": "本を読むのは好きじゃない。", "en": "I don't like to read books."}, {"ja": "プレゼンをするのは好きじゃない。", "en": "I don't like to make presentations."}, {"ja": "テレビを見るのは好きですか？", "en": "Do you like to watch TV?"}, {"ja": "彼女は料理をするのが好きですか？", "en": "Does she like to cook?"}, {"ja": "友達に旅行の写真を見せるのが好きだ。", "en": "I like to show my friends my travel pictures."}, {"ja": "毎朝早く起きるようにしている。", "en": "I try to wake up early every morning."}, {"ja": "食べ物に気をつけるようにしている。", "en": "I try to be careful about food."}, {"ja": "毎日ストレッチをするようにしている。", "en": "I try to stretch every day."}, {"ja": "彼は常に文書を保存するようにしている。", "en": "He always tries to save documents."}, {"ja": "娘は行動に気をつけるようにしていない。", "en": "My daughter doesn't try to be careful about what she does."}, {"ja": "彼はSNSをチェックするようにしていない。", "en": "He doesn't try to check social media."}, {"ja": "毎日音読をするようにしていますか？", "en": "Do you try to read aloud every day?"}, {"ja": "彼女は毎朝瞑想するようにしていますか？", "en": "Does she try to meditate every morning?"}, {"ja": "毎朝早く会社に到着するようにしている。", "en": "I try to get to the office early every morning."}, {"ja": "寝坊しないようにしている。", "en": "I try not to oversleep."}, {"ja": "会議に遅れないようにしている。", "en": "I try not to be late for the meeting."}, {"ja": "お酒を飲まないようにしている。", "en": "I try not to drink alcohol."}, {"ja": "彼はタバコを吸わないようにしている。", "en": "He tries not to smoke cigarettes."}, {"ja": "彼とは話さないようにしている。", "en": "I try not to talk to him."}, {"ja": "夜遅くゲームで遊ばないようにしていない。", "en": "I don't try not to play games late at night."}, {"ja": "彼女はお菓子を食べないようにしていない。", "en": "She doesn't try not to eat snacks."}, {"ja": "データを添付するのを忘れないようにしていますか？", "en": "Do you try not to forget to attach data?"}, {"ja": "彼は寝坊しないようにしていますか？", "en": "Does he try not to oversleep?"}, {"ja": "彼の給料について尋ねないようにしている。", "en": "I try not to ask about his salary."}, {"ja": "夜遅くに人に電話しないようにしている。", "en": "I try not to call people late at night."}, {"ja": "車を運転することにした。", "en": "I decided to drive a car."}, {"ja": "ヨガをすることにした。", "en": "I decided to do yoga."}, {"ja": "朝ラジオを聞くことにした。", "en": "I decided to listen to the radio in the morning."}, {"ja": "友人はコンビニで働くことにした。", "en": "My friend decided to work at a convenience store."}, {"ja": "自転車に乗ることにしなかった。", "en": "I didn't decide to ride a bike."}, {"ja": "弟は留学することにしなかった。", "en": "My brother didn't decide to study abroad."}, {"ja": "ペットに餌をやることにしましたか？", "en": "Did you decide to feed your pet?"}, {"ja": "彼女は転職することにしましたか？", "en": "Did she decide to change jobs?"}, {"ja": "上司と話すことにした。", "en": "I decided to talk with my boss."}, {"ja": "その問題について尋ねることにした。", "en": "I decided to ask about the problem."}, {"ja": "彼女にプレゼントを送ることにした。", "en": "I decided to send her a present."}, {"ja": "来週彼に会うことにした。", "en": "I decided to meet him next week."}, {"ja": "タクシーを使わないことにした。", "en": "I decided not to take a taxi."}, {"ja": "夕食を注文しないことにした。", "en": "I decided not to order dinner."}, {"ja": "コートを着ないことにした。", "en": "I decided not to put on a coat."}, {"ja": "SNSに投稿しないことにした。", "en": "I decided not to post on social media."}, {"ja": "彼女は言葉に気をつけないことにはしなかった。", "en": "She didn't decide not to be careful about her words."}, {"ja": "息子にゲーム機をあげないことにはしなかった。", "en": "I didn't decide not to give my son a game console."}, {"ja": "海外で車を運転しないことにしましたか？", "en": "Did you decide not to drive a car abroad?"}, {"ja": "電車に乗らないことにしましたか？", "en": "Did you decide not to take the train?"}, {"ja": "英語の勉強が楽しくなってきた。", "en": "I started to enjoy studying English."}, {"ja": "彼は髪をセットし始めた。", "en": "He started to do his hair."}, {"ja": "母は植物に水をやり始めた。", "en": "My mother started to water the plants."}, {"ja": "上司がメールをチェックし始めた。", "en": "My boss started to check his email."}, {"ja": "彼女はまだ料理をし始めていない。", "en": "She hasn't started to cook yet."}, {"ja": "新入社員たちはまだ会議に出席し始めていない。", "en": "The new employees haven't started to attend the meeting yet."}, {"ja": "英語の音読をし始めましたか？", "en": "Did you start to read aloud in English?"}, {"ja": "彼は服装に気をつけ始めましたか？", "en": "Did he start to be careful about his clothes?"}, {"ja": "彼は新しい課題に取り組み始めた。", "en": "He started to work on the new task."}, {"ja": "母は眼鏡を探し始めた。", "en": "My mother started to look for her glasses."}, {"ja": "カーテンを閉めるのを忘れた。", "en": "I forgot to close the curtains."}, {"ja": "照明を消すのを忘れた。", "en": "I forgot to turn off the light."}, {"ja": "データを添付するのを忘れた。", "en": "I forgot to attach the data."}, {"ja": "妻は植物に水をやるのを忘れた。", "en": "My wife forgot to water the plants."}, {"ja": "窓を閉めるのを忘れなかった。", "en": "I didn't forget to close the window."}, {"ja": "彼はPCをシャットダウンするのを忘れなかった。", "en": "He didn't forget to shut down the PC."}, {"ja": "新聞を読むのを忘れましたか？", "en": "Did you forget to read the newspaper?"}, {"ja": "彼女はスマホを充電するのを忘れましたか？", "en": "Did she forget to charge her phone?"}, {"ja": "彼は時間通りにオフィスに到着するのを忘れていた。", "en": "He forgot to get to the office on time."}, {"ja": "スケジュールについて尋ねるのを忘れた。", "en": "I forgot to ask about the schedule."}, {"ja": "顧客にメールを送るのを忘れた。", "en": "I forgot to send my client an email."}, {"ja": "上司にその書類を見せるのを忘れた。", "en": "I forgot to show my boss the documents."}]}, {"title": "動名詞パターン", "items": [{"ja": "毎晩妻と散歩するのを楽しむ。", "en": "I enjoy taking a walk with my wife every night."}, {"ja": "週末に料理をするのを楽しんでいる。", "en": "I enjoy cooking on weekends."}, {"ja": "彼はフィットネスバイクを漕ぐのを楽しんでいる。", "en": "He enjoys riding a fitness bike."}, {"ja": "娘は動画を見るのを楽しんでいない。", "en": "My daughter doesn't enjoy watching videos."}, {"ja": "弟はウェイトレを楽しんでいない。", "en": "My brother doesn't enjoy doing weight training."}, {"ja": "ヨガをするのを楽しんでいますか？", "en": "Do you enjoy doing yoga?"}, {"ja": "彼女は音楽を聴くのを楽しんでいますか？", "en": "Does she enjoy listening to music?"}, {"ja": "同僚と話すのを楽しむ。", "en": "I enjoy talking with my coworkers."}, {"ja": "毎週友達に会うのを楽しんでいる。", "en": "I enjoy seeing my friends every week."}, {"ja": "テレビを見るのをやめた。", "en": "I stopped watching TV."}, {"ja": "彼はタバコを吸うのをやめた。", "en": "He stopped smoking cigarettes."}, {"ja": "姉はSNSをチェックするのをやめた。", "en": "My sister stopped checking social media."}, {"ja": "彼女はゲームで遊ぶのをやめなかった。", "en": "She didn't stop playing games."}, {"ja": "彼はお酒を飲むのをやめなかった。", "en": "He didn't stop drinking alcohol."}, {"ja": "ゲームで遊ぶのをやめましたか？", "en": "Did you stop playing games?"}, {"ja": "彼は夜遅くテレビを見るのをやめましたか？", "en": "Did he stop watching TV late at night?"}, {"ja": "彼女はタクシーを待つのをやめた。", "en": "She stopped waiting for a taxi."}, {"ja": "父は去年タバコをやめた。", "en": "My father quit smoking last year."}, {"ja": "彼はお酒を飲むのを完全にやめた。", "en": "He quit drinking alcohol."}, {"ja": "夫はその会社で働くのをやめた。", "en": "My husband quit working at that company."}, {"ja": "彼女はタバコをやめなかった。", "en": "She didn't quit smoking."}, {"ja": "弟はゲームをやめなかった。", "en": "My brother didn't quit playing games."}, {"ja": "その会社で働くのをやめましたか？", "en": "Did you quit working at that company?"}, {"ja": "彼はお酒を飲むのをやめましたか？", "en": "Did he quit drinking alcohol?"}, {"ja": "海外で働くのを諦めた。", "en": "I gave up working abroad."}, {"ja": "娘はその会社に入るのを諦めた。", "en": "My daughter gave up joining that company."}, {"ja": "彼女がくれた指輪を探すのを諦めた。", "en": "I gave up looking for the ring she gave me."}, {"ja": "彼は海外生活を諦めなかった。", "en": "He didn't give up living abroad."}, {"ja": "息子は英語の勉強を諦めなかった。", "en": "My son didn't give up studying English."}, {"ja": "車の運転を諦めましたか？", "en": "Did you give up driving a car?"}, {"ja": "彼女はその仕事を諦めましたか？", "en": "Did she give up doing that job?"}, {"ja": "彼女はその本を探すのを諦めた。", "en": "She gave up looking for the book."}, {"ja": "バスを待つのを諦めてタクシーに乗った。", "en": "I gave up waiting for the bus and took a taxi."}, {"ja": "車の運転を避けている。", "en": "I avoid driving a car."}, {"ja": "彼はいつも私に会うのを避けようとする。", "en": "He always tries to avoid seeing me."}, {"ja": "姉は電話に出るのを避けている。", "en": "My sister avoids answering the phone."}, {"ja": "知らない人と話すのを避けていない。", "en": "I don't avoid talking to people I don't know."}, {"ja": "彼は上司と会うのを避けていない。", "en": "He doesn't avoid meeting his boss."}, {"ja": "電話に出るのを避けていますか？", "en": "Do you avoid answering the phone?"}, {"ja": "彼女は会議に出るのを避けていますか？", "en": "Does she avoid attending the meeting?"}, {"ja": "彼はその顧客と話すのを避けている。", "en": "He avoids talking with that client."}, {"ja": "顔を洗うのを後回しにした。", "en": "I put off washing my face."}, {"ja": "掃除を後回しにした。", "en": "I put off cleaning up."}, {"ja": "彼は書類作成を後回しにした。", "en": "He put off making documents."}, {"ja": "コピーをとるのを後回しにしなかった。", "en": "I didn't put off making copies."}, {"ja": "彼女はメールをチェックするのを後回しにしなかった。", "en": "She didn't put off checking her email."}, {"ja": "書類作成を後回しにしましたか？", "en": "Did you put off making documents?"}, {"ja": "彼は掃除を後回しにしましたか？", "en": "Did he put off cleaning up?"}, {"ja": "彼はお酒を飲んだことを認めた。", "en": "He admitted drinking alcohol."}, {"ja": "妹は嘘をついたことを認めた。", "en": "My sister admitted telling a lie."}, {"ja": "彼はそのお金を盗んだことを認めた。", "en": "He admitted stealing the money."}, {"ja": "ミスを犯したことを認めたくない。", "en": "I don't want to admit making a mistake."}, {"ja": "彼女は遅刻したことを認めなかった。", "en": "She didn't admit being late."}, {"ja": "彼はミスを犯したことを認めましたか？", "en": "Did he admit making a mistake?"}, {"ja": "夫は会社をやめたことを認めましたか？", "en": "Did your husband admit quitting the company?"}, {"ja": "食器を洗い終えた。", "en": "I finished washing the dishes."}, {"ja": "洗濯物を畳み終えた。", "en": "I finished folding the laundry."}, {"ja": "母は料理を終えた。", "en": "My mother finished cooking."}, {"ja": "まだ掃除を終えていない。", "en": "I haven't finished cleaning up yet."}, {"ja": "彼はまだ書類を作り終えていない。", "en": "He hasn't finished making documents yet."}, {"ja": "書類を作り終えましたか？", "en": "Did you finish making documents?"}, {"ja": "彼女は洗濯物を干し終えましたか？", "en": "Did she finish hanging the laundry?"}, {"ja": "そのレポートに取り組むのを終えた。", "en": "I finished working on the report."}]}], "total": 164}, {"id": "Ex.5", "sections": [{"title": "I have 人 ～してもらう", "items": [{"ja": "毎朝妻に朝食を作ってもらう。", "en": "I have my wife make breakfast every morning."}, {"ja": "彼は息子に車を洗ってもらう。", "en": "He has his son wash the car."}, {"ja": "弟にPCをシャットダウンしてもらった。", "en": "I had my brother shut down the PC."}, {"ja": "母は娘に洗濯物を畳んでもらった。", "en": "My mother had her daughter fold the laundry."}, {"ja": "同僚にデータを添付してもらうつもりだ。", "en": "I will have my colleague attach the data."}, {"ja": "彼女は夫に車を駐車してもらうつもりだ。", "en": "She will have her husband park the car."}, {"ja": "息子に食器を洗ってもらわない。", "en": "I don't have my son wash the dishes."}, {"ja": "彼は部下にコピーをとってもらわなかった。", "en": "He didn't have his staff make copies."}, {"ja": "彼女は夫に掃除をしてもらいますか？", "en": "Does she have her husband clean up?"}, {"ja": "あなたは弟にペットに餌をやってもらいましたか？", "en": "Did you have your brother feed the pet?"}, {"ja": "部下にそのプロジェクトに取り組んでもらう。", "en": "I have my staff work on the project."}, {"ja": "同僚にその書類を探してもらった。", "en": "I had my coworker look for the documents."}, {"ja": "秘書に顧客にメールを送ってもらった。", "en": "I had my secretary send the client an email."}]}, {"title": "I let 人 ～させてあげる", "items": [{"ja": "息子にゲームで遊ばせてあげる。", "en": "I let my son play games."}, {"ja": "彼女は娘にお化粧をさせてあげる。", "en": "She lets her daughter do her makeup."}, {"ja": "弟にテレビを見させてあげた。", "en": "I let my brother watch TV."}, {"ja": "母は私に外出させてくれた。", "en": "My mother let me go out."}, {"ja": "息子に自転車に乗らせてあげるつもりだ。", "en": "I will let my son ride a bike."}, {"ja": "彼は娘にペットに餌をやらせてあげるつもりだ。", "en": "He will let his daughter feed the pet."}, {"ja": "息子にお酒を飲ませない。", "en": "I don't let my son drink alcohol."}, {"ja": "彼女は子供たちに夜遅く外出させなかった。", "en": "She didn't let her children go out late at night."}, {"ja": "彼は息子にゲームで遊ばせてあげますか？", "en": "Does he let his son play games?"}, {"ja": "あなたのお母さんはあなたにタバコを吸わせてくれましたか？", "en": "Did your mother let you smoke cigarettes?"}, {"ja": "息子に友達に彼の絵を見せてあげた。", "en": "I let my son show his friends his pictures."}, {"ja": "娘に友達に会わせてあげる。", "en": "I let my daughter see her friends."}]}, {"title": "I make 人 ～させる", "items": [{"ja": "毎朝息子に歯を磨かせる。", "en": "I make my son brush his teeth every morning."}, {"ja": "上司は私たちに会議に出席させる。", "en": "My boss makes us attend the meeting."}, {"ja": "娘に部屋を掃除させた。", "en": "I made my daughter clean up her room."}, {"ja": "先生は生徒たちに音読させた。", "en": "The teacher made the students read aloud."}, {"ja": "息子に洗濯物を畳ませるつもりだ。", "en": "I will make my son fold the laundry."}, {"ja": "彼女は弟に宿題をさせるつもりだ。", "en": "She will make her brother do his homework."}, {"ja": "娘に夜遅くまで勉強させない。", "en": "I don't make my daughter study late at night."}, {"ja": "母は私にPCをシャットダウンさせなかった。", "en": "My mother didn't make me shut down the PC."}, {"ja": "彼は息子に毎朝着替えさせますか？", "en": "Does he make his son change clothes every morning?"}, {"ja": "先生はあなたたちにプレゼンをさせましたか？", "en": "Did the teacher make you make a presentation?"}, {"ja": "上司は私たちを時間通りにオフィスに到着させる。", "en": "My boss makes us get to the office on time."}, {"ja": "先生は生徒にその問題について質問させた。", "en": "The teacher made the students ask about the problem."}, {"ja": "彼女は私をずっとバス停で待たせた。", "en": "She made me wait for her at the bus stop."}]}, {"title": "I get 人 to ～何とかしてもらう", "items": [{"ja": "何とか同僚に書類を作成してもらう。", "en": "I get my colleague to make documents."}, {"ja": "彼は何とか妻に車を運転してもらう。", "en": "He gets his wife to drive the car."}, {"ja": "何とか友人に駅まで車で送ってもらった。", "en": "I got my friend to drop me off at the station."}, {"ja": "彼女は何とか夫にカーテンを閉めてもらった。", "en": "She got her husband to close the curtains."}, {"ja": "何とか弟にスマホを充電してもらうつもりだ。", "en": "I will get my brother to charge my phone."}, {"ja": "母は何とか父に植物に水をやってもらうつもりだ。", "en": "My mother will get my father to water the plants."}, {"ja": "息子に食器を洗ってもらえない。", "en": "I can't get my son to wash the dishes."}, {"ja": "彼女は夫に料理をしてもらえなかった。", "en": "She couldn't get her husband to cook."}, {"ja": "彼は部下にメールをチェックしてもらえますか？", "en": "Can he get his staff to check the email?"}, {"ja": "あなたは同僚にコピーをとってもらえましたか？", "en": "Did you get your colleague to make copies?"}, {"ja": "弟に何とか顧客に電話してもらった。", "en": "I got my brother to call the client."}, {"ja": "何とか息子に先生と話してもらった。", "en": "I got my son to talk with his teacher."}]}], "total": 50}, {"id": "Ex.6", "sections": [{"title": "肯定文", "items": [{"ja": "息子に歯を磨いてほしい。", "en": "I want my son to brush his teeth."}, {"ja": "彼女は夫にコーヒーを入れてほしい。", "en": "She wants her husband to make coffee."}, {"ja": "上司は私たちにメールをチェックしてほしい。", "en": "My manager wants us to check the email."}, {"ja": "妻に早く帰宅してほしかった。", "en": "I wanted my wife to go home early."}, {"ja": "母は私に部屋を掃除してほしかった。", "en": "My mother wanted me to clean up the room."}, {"ja": "彼は息子に着替えてほしいですか？", "en": "Does he want his son to change clothes?"}, {"ja": "あなたは彼女にプレゼンをしてほしかったですか？", "en": "Did you want her to make a presentation?"}, {"ja": "息子にその宿題に取り組んでほしい。", "en": "I want my son to work on his homework."}, {"ja": "彼にその件について尋ねてほしい。", "en": "I want him to ask about it."}, {"ja": "同僚にデータを添付するよう頼む。", "en": "I ask my colleague to attach the data."}, {"ja": "彼女は夫に車を駐車するよう頼む。", "en": "She asks her husband to park the car."}, {"ja": "上司は私たちに書類を作成するよう頼む。", "en": "My manager asks us to make documents."}, {"ja": "弟にスマホを充電するよう頼んだ。", "en": "I asked my brother to charge my phone."}, {"ja": "母は父に植物に水をやるよう頼んだ。", "en": "My mother asked my father to water the plants."}, {"ja": "同僚にコピーをとるよう頼むつもりだ。", "en": "I will ask my colleague to make copies."}, {"ja": "彼女は夫に食器を洗うよう頼むつもりだ。", "en": "She will ask her husband to wash the dishes."}, {"ja": "彼は部下にメールをチェックするよう頼みますか？", "en": "Does he ask his staff to check the email?"}, {"ja": "あなたは友人に車で送ってもらうよう頼みましたか？", "en": "Did you ask your friend to drop you off?"}, {"ja": "同僚にその書類を探すよう頼んだ。", "en": "I asked my coworker to look for the documents."}, {"ja": "秘書に顧客に資料を送るよう頼んだ。", "en": "I asked my secretary to send the client the materials."}, {"ja": "妻に病院に電話するよう頼んだ。", "en": "I asked my wife to call the hospital."}, {"ja": "息子に毎朝歯を磨くよう言う。", "en": "I tell my son to brush his teeth every morning."}, {"ja": "母は私たちに早く起きるよう言う。", "en": "My mother tells us to wake up early."}, {"ja": "上司は部下に会議に出席するよう言う。", "en": "My manager tells his staff to attend the meeting."}, {"ja": "娘にカーテンを閉めるよう言った。", "en": "I told my daughter to close the curtains."}, {"ja": "先生は生徒たちに静かにするよう言った。", "en": "The teacher told the students to be quiet."}, {"ja": "息子にPCをシャットダウンするよう言うつもりだ。", "en": "I will tell my son to shut down the PC."}, {"ja": "彼女は弟に部屋を掃除するよう言うつもりだ。", "en": "She will tell her brother to clean up the room."}, {"ja": "彼は息子に着替えるよう言いますか？", "en": "Does he tell his son to change clothes?"}, {"ja": "あなたは彼女に電話に出るよう言いましたか？", "en": "Did you tell her to answer the phone?"}, {"ja": "上司は私たちにその課題に取り組むよう言った。", "en": "My boss told us to work on the task."}, {"ja": "母は私に時間通りに学校に到着するよう言った。", "en": "My mother told me to get to school on time."}, {"ja": "先生は生徒に親にそのレポートを見せるよう言った。", "en": "The teacher told the students to show their parents the report."}]}, {"title": "否定文", "items": [{"ja": "息子にタバコを吸ってほしくない。", "en": "I don't want my son to smoke cigarettes."}, {"ja": "彼女は夫にお酒を飲んでほしくない。", "en": "She doesn't want her husband to drink alcohol."}, {"ja": "母は私に夜遅く外出してほしくない。", "en": "My mother doesn't want me to go out late at night."}, {"ja": "娘にその会社で働いてほしくなかった。", "en": "I didn't want my daughter to work at that company."}, {"ja": "彼は息子にゲームで遊んでほしくなかった。", "en": "He didn't want his son to play games."}, {"ja": "彼女は夫に車を運転してほしくないですか？", "en": "Doesn't she want her husband to drive the car?"}, {"ja": "あなたは息子にタバコを吸ってほしくなかったですか？", "en": "Didn't you want your son to smoke cigarettes?"}, {"ja": "娘にその人に会ってほしくない。", "en": "I don't want my daughter to see that person."}, {"ja": "同僚にコピーをとるよう頼まない。", "en": "I don't ask my colleague to make copies."}, {"ja": "彼は部下に書類を作成するよう頼まない。", "en": "He doesn't ask his staff to make documents."}, {"ja": "彼女は夫に料理をするよう頼まない。", "en": "She doesn't ask her husband to cook."}, {"ja": "弟にスマホを充電するよう頼まなかった。", "en": "I didn't ask my brother to charge my phone."}, {"ja": "母は父に掃除をするよう頼まなかった。", "en": "My mother didn't ask my father to clean up."}, {"ja": "同僚にデータを添付するよう頼まないつもりだ。", "en": "I won't ask my colleague to attach the data."}, {"ja": "彼女は夫に車を洗うよう頼まないつもりだ。", "en": "She won't ask her husband to wash the car."}, {"ja": "彼は部下に残業するよう頼みませんか？", "en": "Doesn't he ask his staff to work overtime?"}, {"ja": "あなたは友人に迎えに来るよう頼まなかったのですか？", "en": "Didn't you ask your friend to pick you up?"}, {"ja": "息子にテレビを消すよう言わない。", "en": "I don't tell my son to turn off the TV."}, {"ja": "彼は娘に早く起きるよう言わない。", "en": "He doesn't tell his daughter to wake up early."}, {"ja": "上司は私たちに残業するよう言わない。", "en": "My manager doesn't tell us to work overtime."}, {"ja": "弟にPCをシャットダウンするよう言わなかった。", "en": "I didn't tell my brother to shut down the PC."}, {"ja": "母は私にカーテンを開けるよう言わなかった。", "en": "My mother didn't tell me to open the curtains."}, {"ja": "息子に食器を洗うよう言わないつもりだ。", "en": "I won't tell my son to wash the dishes."}, {"ja": "彼女は弟に宿題をするよう言わないつもりだ。", "en": "She won't tell her brother to do his homework."}, {"ja": "彼は息子にベルトを締めるよう言いませんか？", "en": "Doesn't he tell his son to fasten his belt?"}, {"ja": "あなたは彼女に照明を消すよう言わなかったのですか？", "en": "Didn't you tell her to turn off the light?"}]}, {"title": "語句否定（肯定文）", "items": [{"ja": "同僚にタバコを吸わないよう頼む。", "en": "I ask my colleague not to smoke cigarettes."}, {"ja": "彼女は夫にお酒を飲まないよう頼む。", "en": "She asks her husband not to drink alcohol."}, {"ja": "上司は私たちに遅刻しないよう頼む。", "en": "My manager asks us not to be late."}, {"ja": "弟にゲームで遊ばないよう頼んだ。", "en": "I asked my brother not to play games."}, {"ja": "母は父に夜遅く外出しないよう頼んだ。", "en": "My mother asked my father not to go out late at night."}, {"ja": "同僚にSNSに投稿しないよう頼むつもりだ。", "en": "I will ask my colleague not to post on social media."}, {"ja": "彼女は夫に車を運転しないよう頼むつもりだ。", "en": "She will ask her husband not to drive the car."}, {"ja": "彼は息子にお菓子を食べないよう頼みますか？", "en": "Does he ask his son not to eat snacks?"}, {"ja": "あなたは彼女に寝坊しないよう頼みましたか？", "en": "Did you ask her not to oversleep?"}, {"ja": "彼女に私を待たないよう頼んだ。", "en": "I asked her not to wait for me."}, {"ja": "息子にタバコを吸わないよう言う。", "en": "I tell my son not to smoke cigarettes."}, {"ja": "母は私たちに夜遅く外出しないよう言う。", "en": "My mother tells us not to go out late at night."}, {"ja": "上司は部下に遅刻しないよう言う。", "en": "My manager tells his staff not to be late."}, {"ja": "娘にお酒を飲まないよう言った。", "en": "I told my daughter not to drink alcohol."}, {"ja": "先生は生徒たちに走らないよう言った。", "en": "The teacher told the students not to run."}, {"ja": "息子にゲームで遊ばないよう言うつもりだ。", "en": "I will tell my son not to play games."}, {"ja": "彼女は弟にSNSに投稿しないよう言うつもりだ。", "en": "She will tell her brother not to post on social media."}, {"ja": "彼は息子に寝坊しないよう言いますか？", "en": "Does he tell his son not to oversleep?"}, {"ja": "あなたは彼女にタバコを吸わないよう言いましたか？", "en": "Did you tell her not to smoke cigarettes?"}, {"ja": "母は私にその人と話さないよう言った。", "en": "My mother told me not to talk with that person."}]}], "total": 79}, {"id": "Ex.7", "sections": [{"title": "助動詞＋完了形", "items": [{"ja": "シャワーを浴びただろう。（実際はしなかった）", "en": "I would have taken a shower."}, {"ja": "彼女はその会議に出席しただろう。（実際はしなかった）", "en": "She would have attended the meeting."}, {"ja": "彼はその契約書にサインしただろう。（実際はしなかった）", "en": "He would have signed the contract."}, {"ja": "お酒は飲まなかっただろう。（実際は飲んだ）", "en": "I wouldn't have drunk alcohol."}, {"ja": "彼女はその映画を見なかっただろう。（実際は見た）", "en": "She wouldn't have watched that movie."}, {"ja": "彼はその会社で働かなかっただろう。（実際は働いた）", "en": "He wouldn't have worked at that company."}, {"ja": "もっと早く帰宅できたのに。", "en": "I could have gone home earlier."}, {"ja": "彼女はそのプレゼンをもっと上手にできたかもしれない。", "en": "She could have made the presentation better."}, {"ja": "彼は電車に間に合ったかもしれない。", "en": "He could have caught the train."}, {"ja": "あなたが昨晩その本を読んだはずがない。", "en": "You couldn't have read that book last night."}, {"ja": "彼がその書類を作成したはずがない。", "en": "He couldn't have made those documents."}, {"ja": "彼女がその画像を加工したはずがない。", "en": "She couldn't have processed those pictures."}, {"ja": "あなたは寝坊したに違いない。", "en": "You must have overslept."}, {"ja": "彼はタクシーに乗ったに違いない。", "en": "He must have taken a taxi."}, {"ja": "彼女は風邪をひいたに違いない。", "en": "She must have caught a cold."}, {"ja": "あなたはメールをチェックしなかったに違いない。", "en": "You must not have checked the email."}, {"ja": "彼は朝食をとらなかったに違いない。", "en": "He must not have had breakfast."}, {"ja": "彼女は薬を飲まなかったに違いない。", "en": "She must not have taken the medicine."}, {"ja": "もっと早く起きるべきだった。", "en": "I should have woken up earlier."}, {"ja": "彼はアラームを止めるべきじゃなかった。", "en": "He should have set the alarm."}, {"ja": "彼女はもっと早く歯を磨くべきだった。", "en": "She should have brushed her teeth earlier."}, {"ja": "夜遅くコーヒーを飲むべきじゃなかった。", "en": "I shouldn't have drunk coffee late at night."}, {"ja": "彼はSNSに投稿すべきじゃなかった。", "en": "He shouldn't have posted on social media."}, {"ja": "彼女はその仕事を後回しにすべきじゃなかった。", "en": "She shouldn't have put off that work."}, {"ja": "鍵をどこかに置き忘れたかもしれない。", "en": "I might have left the key somewhere."}, {"ja": "彼はもう帰宅したかもしれない。", "en": "He might have gone home already."}, {"ja": "彼女はもう文書を保存したかもしれない。", "en": "She may have saved the documents already."}, {"ja": "ドアに鍵をかけなかったかもしれない。", "en": "I might not have locked the door."}, {"ja": "彼は照明を消さなかったかもしれない。", "en": "He may not have turned off the light."}, {"ja": "彼女は窓を閉めなかったかもしれない。", "en": "She might not have closed the window."}, {"ja": "昨日そのレポートに取り組むべきだった。", "en": "I should have worked on that report yesterday."}, {"ja": "もっと早くオフィスに到着できたのに。", "en": "I could have gotten to the office earlier."}, {"ja": "もっと早くその鍵を探すべきだった。", "en": "I should have looked for the keys earlier."}, {"ja": "そのスケジュールについて尋ねるべきだった。", "en": "I should have asked about the schedule."}, {"ja": "彼にそのメールを送るべきじゃなかった。", "en": "I shouldn't have sent him that email."}, {"ja": "彼にその写真を見せなかっただろう。（実際はした）", "en": "I wouldn't have shown him the picture."}, {"ja": "昨日彼女に駅で会ったかもしれない。", "en": "I might have seen her at the station yesterday."}, {"ja": "あんなに長くバスを待たなかっただろう。（実際は待った）", "en": "I wouldn't have waited for the bus that long."}, {"ja": "彼女ともっと話せたのに。", "en": "I could have talked with her more."}, {"ja": "昨日医者に電話すべきだった。", "en": "I should have called the doctor yesterday."}]}], "total": 40}, {"id": "Ex.8", "sections": [{"title": "瞬間英作（不定詞と動名詞）", "items": [{"ja": "今朝ラジオを消すのを忘れた。", "en": "I forgot to turn off the radio this morning."}, {"ja": "息子は去年大学に通うのをやめた。", "en": "My son stopped going to university last year."}, {"ja": "この会社で働くのは楽しい。", "en": "I enjoy working for this company."}, {"ja": "毎朝歯は磨かなきゃ。", "en": "I need to brush my teeth every morning."}, {"ja": "今年は英語の勉強を始めなきゃ。", "en": "I need to start studying English this year."}, {"ja": "彼は髪をセットし始めた。", "en": "He started to do his hair."}, {"ja": "今朝植物に水をやるのを忘れた。", "en": "I forgot to water the plants this morning."}, {"ja": "電車で席に座るのは好きじゃなかった。", "en": "I didn't like sitting on a seat in the train."}, {"ja": "毎晩妻との散歩を楽しむ。", "en": "I enjoy taking a walk with my wife every night."}, {"ja": "顔を洗うのは後回しにした。", "en": "I put off washing my face."}, {"ja": "義父との会話を楽しもうとした。", "en": "I tried to enjoy talking with my father-in-law."}, {"ja": "彼女はその映画を好きになり始めた。", "en": "She started to like that movie."}, {"ja": "仕事の後はシャワーを浴びたい。", "en": "I want to take a shower after work."}, {"ja": "朝、東京駅に到着する必要があった。", "en": "I needed to get to Tokyo Station in the morning."}, {"ja": "その会社は画像を加工したことを認め始めた。", "en": "That company started to admit processing pictures."}, {"ja": "父は去年タバコをやめた。", "en": "My father quit smoking last year."}, {"ja": "ここで街の景色を見るのが好きだった。", "en": "I liked seeing the city view from here."}, {"ja": "彼女は爪の手入れが好きだ。", "en": "She likes to do her nails."}, {"ja": "いつか留学したい。", "en": "I want to study abroad sometime."}, {"ja": "彼はいつも私に会うのを避けようとする。", "en": "He always tries to avoid seeing me."}, {"ja": "今朝新聞を読むのを忘れた。", "en": "I forgot to read the newspaper this morning."}, {"ja": "テレビを見ることにした。", "en": "I decided to watch TV."}, {"ja": "母は植物に水をやり始めた。", "en": "My mother started to water the plants."}, {"ja": "ミスを犯したことは認めたくない。", "en": "I don't want to admit making a mistake."}, {"ja": "妹は嘘をついたことを認めた。", "en": "My sister admitted telling a lie."}, {"ja": "息子はペットに餌をやるのが好きだ。", "en": "My son likes to feed his pet."}, {"ja": "彼は夜遅くテレビを見るのをやめようとしている。", "en": "He tries to stop watching TV late at night."}, {"ja": "散歩したいな。", "en": "I want to take a walk."}, {"ja": "弟は昨晩外出する必要があった。", "en": "My brother needed to go out last night."}, {"ja": "彼女に会うのは諦めることにした。", "en": "I decided to give up seeing her."}, {"ja": "先週は仕事に行きたくなかった。", "en": "I didn't want to go to work last week."}, {"ja": "朝、電車には乗らないことにした。", "en": "I decided not to take a train in the morning."}, {"ja": "海外で車は運転しないことにした。", "en": "I decided not to drive a car abroad."}, {"ja": "彼は服装に気をつけ始めた。", "en": "He started to be careful about his clothes."}, {"ja": "上司がメールをチェックし始めた。", "en": "My boss started to check his email."}, {"ja": "毎朝書類は作りたくない。", "en": "I don't want to make documents every morning."}, {"ja": "契約書にサインしたくない。", "en": "I don't want to sign contracts."}, {"ja": "海外生活を諦める必要があった。", "en": "I needed to give up living abroad."}, {"ja": "昨日ここで母を待つ必要があった。", "en": "I needed to wait for my mother here yesterday."}, {"ja": "知らない人と話すのは好きじゃない。", "en": "I don't like talking to people I don't know."}, {"ja": "コピーをとるのを後回しにする必要があった。", "en": "I needed to put off making copies."}, {"ja": "いつか彼に会いたい。", "en": "I want to meet him sometime."}, {"ja": "昨日の朝、顧客に電話をかけるのを忘れた。", "en": "I forgot to call the client yesterday morning."}, {"ja": "今年は妻にプレゼントを贈ることにした。", "en": "I decided to give my wife a present this year."}, {"ja": "彼女がくれた指輪を探すのは諦めた。", "en": "I gave up looking for the ring she gave me."}, {"ja": "行動には気をつけるようにしている。", "en": "I try to be careful about what I do."}, {"ja": "弟に昨日何が起きたかを伝えたい。", "en": "I want to tell my brother what happened yesterday."}, {"ja": "息子は、私に彼の絵を見せるのが好きだ。", "en": "My son likes to show me his pictures."}, {"ja": "その車は右に曲がり始めた。", "en": "That car started to turn right."}, {"ja": "風邪はひきたくない。", "en": "I don't want to catch a cold."}, {"ja": "娘はその会社に入るのを諦めた。", "en": "My daughter gave up joining that company."}, {"ja": "電話に出るのは好きじゃない。", "en": "I don't like answering the phone."}, {"ja": "ここで左に曲がらなきゃ。", "en": "I need to turn left here."}, {"ja": "同僚はどこかへ車を駐車しようとした。", "en": "My colleague tried to park the car somewhere."}, {"ja": "友人はコンビニで働くことにした。", "en": "My friend decided to work at a convenience store."}, {"ja": "新入社員たちは会議に出席し始めた。", "en": "The new employees started to attend the meeting."}, {"ja": "プレゼンをするのは好きじゃない。", "en": "I don't like making presentations."}, {"ja": "食べ物に気をつけなきゃ。", "en": "I need to be careful about food."}, {"ja": "英語の勉強が楽しくなってきた。", "en": "I started to enjoy studying English."}, {"ja": "Amazonで本を注文するのを忘れた。", "en": "I forgot to order a book on Amazon."}, {"ja": "データを添付するのを忘れないようにする。", "en": "I try not to forget to attach data."}, {"ja": "毎日寝坊しないようにする。", "en": "I try not to oversleep every day."}, {"ja": "彼はお酒を飲んだことを認めなかった。", "en": "He didn't admit drinking alcohol."}, {"ja": "朝はラジオを聴くことにした。", "en": "I decided to listen to the radio in the morning."}, {"ja": "会社に行きたくない。", "en": "I don't want to go to work."}, {"ja": "海外で働くのを諦めたくない。", "en": "I don't want to give up working abroad."}, {"ja": "昔買った服は着ないことにした。", "en": "I decided not to wear the clothes I bought a long time ago."}, {"ja": "自転車に乗るのは好きじゃない。", "en": "I don't like riding a bike."}, {"ja": "彼はそのお金を盗んだことを認めた。", "en": "He admitted stealing the money."}, {"ja": "彼はミスを犯したことを認めることにした。", "en": "He decided to admit making a mistake."}, {"ja": "会議に遅れないようにする。", "en": "I try not to be late for the meeting."}, {"ja": "彼とは話さないようにしている。", "en": "I try not to talk to him."}, {"ja": "彼女は言葉に気をつけることにした。", "en": "She decided to be careful about her words."}, {"ja": "その会社で働くのをやめる必要はなかった。", "en": "I didn't need to quit working for the company."}, {"ja": "彼はタバコをやめようとした。", "en": "He tried to quit smoking."}, {"ja": "息子にSwitch（ゲーム機）はあげないことにした。", "en": "I decided not to give my son a Switch."}, {"ja": "彼女は放課後弟を探し始めた。", "en": "She started to look for her brother after school."}, {"ja": "夫は会社をやめたことを認めた。", "en": "My husband admitted quitting the company."}, {"ja": "今年は家の修理に取り組むことにした。", "en": "I decided to work on repairing the house this year."}, {"ja": "常に書類を保存するようにしている。", "en": "I always try to save documents."}, {"ja": "車の運転を避けるようになった。", "en": "I started to avoid driving a car."}, {"ja": "彼は人々の注目を集めようとするのをやめた。", "en": "He quit trying to get people's attention."}]}], "total": 82}];
 
-// === SPEECH: English + Japanese ===
-var cachedEnVoice=null,cachedJaVoice=null;
-function getBestVoice(lang){
-  var voices=speechSynthesis.getVoices();if(!voices.length)return null;
+// ===== STORAGE =====
+var SK='daily_drill_v1';
+function LS(){try{return JSON.parse(localStorage.getItem(SK))||{}}catch(e){return{}}}
+function SS(s){try{localStorage.setItem(SK,JSON.stringify(s))}catch(e){}}
+function GE(id){var s=LS();return s[id]||{h:{},li:0}}
+function SE(id,d){var s=LS();s[id]=d;SS(s)}
+function RE(id){var s=LS();delete s[id];SS(s)}
+
+// ===== STATE =====
+var shuffle=false,curExIdx=-1,curEx=null;
+var items=[],idx=0,revealed=false,cOk=0,cNg=0;
+var qStatus=[],sessionWrong=[];
+var pendingSecSel=null;
+
+// ===== SPEECH =====
+var cEn=null,cJa=null;
+function getV(lang){
+  var vs=speechSynthesis.getVoices();if(!vs.length)return null;
   if(lang==='en'){
-    if(cachedEnVoice)return cachedEnVoice;
-    var prefs=[function(v){return v.lang==='en-US'&&/Google US English/i.test(v.name)},function(v){return v.lang==='en-US'&&/Google/i.test(v.name)},function(v){return v.lang==='en-US'&&/Samantha/i.test(v.name)},function(v){return v.lang==='en-US'},function(v){return v.lang.indexOf('en')===0}];
-    for(var i=0;i<prefs.length;i++){var f=voices.find(prefs[i]);if(f){cachedEnVoice=f;return f}}
+    if(cEn)return cEn;
+    var ps=[function(v){return v.lang==='en-US'&&/Google US/i.test(v.name)},function(v){return v.lang==='en-US'&&/Samantha/i.test(v.name)},function(v){return v.lang==='en-US'},function(v){return v.lang.indexOf('en')===0}];
+    for(var i=0;i<ps.length;i++){var f=vs.find(ps[i]);if(f){cEn=f;return f}}
   }else{
-    if(cachedJaVoice)return cachedJaVoice;
-    var prefs=[function(v){return v.lang==='ja-JP'&&/Google/i.test(v.name)},function(v){return v.lang==='ja-JP'},function(v){return v.lang.indexOf('ja')===0}];
-    for(var i=0;i<prefs.length;i++){var f=voices.find(prefs[i]);if(f){cachedJaVoice=f;return f}}
+    if(cJa)return cJa;
+    var ps=[function(v){return v.lang==='ja-JP'&&/Google/i.test(v.name)},function(v){return v.lang==='ja-JP'},function(v){return v.lang.indexOf('ja')===0}];
+    for(var i=0;i<ps.length;i++){var f=vs.find(ps[i]);if(f){cJa=f;return f}}
   }
   return null;
 }
-function speakText(text,lang){
-  if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
-  var u=new SpeechSynthesisUtterance(text);
-  u.lang=lang==='en'?'en-US':'ja-JP';u.rate=lang==='en'?0.9:1.05;u.pitch=lang==='en'?1.0:0.85;
-  var v=getBestVoice(lang);if(v)u.voice=v;speechSynthesis.speak(u);
-}
-function speakFront(){var p=currentPhrases[phraseIndex];speakText(p.ja,'ja')}
-function speakBack(){var p=currentPhrases[phraseIndex];speakText(p.en,'en')}
-if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=function(){cachedEnVoice=null;cachedJaVoice=null;getBestVoice('en');getBestVoice('ja')};setTimeout(function(){speechSynthesis.getVoices()},100)}
+function speak(t,l){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=l==='en'?'en-US':'ja-JP';u.rate=l==='en'?0.9:1.05;u.pitch=l==='en'?1.0:0.85;var v=getV(l);if(v)u.voice=v;speechSynthesis.speak(u)}
+function speakJa(){speak(items[idx].ja,'ja')}
+function speakEn(){speak(items[idx].en,'en')}
+if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=function(){cEn=null;cJa=null};setTimeout(function(){speechSynthesis.getVoices()},100)}
 
-// === UI ===
-function setMode(m){autoMode=m==='auto';document.getElementById("btn-mode-manual").classList.toggle("active",!autoMode);document.getElementById("btn-mode-auto").classList.toggle("active",autoMode);document.getElementById("auto-settings").classList.toggle("visible",autoMode)}
-function adjustTime(side,delta){if(side==='front'){autoFrontSec=Math.max(1,Math.min(15,autoFrontSec+delta));document.getElementById("auto-front-sec").textContent=autoFrontSec}else{autoBackSec=Math.max(1,Math.min(15,autoBackSec+delta));document.getElementById("auto-back-sec").textContent=autoBackSec}}
-function toggleShuffle(){doShuffle=!doShuffle;var b=document.getElementById("btn-shuffle");b.classList.toggle("active",doShuffle);b.textContent=doShuffle?"Shuffle ON":"Shuffle OFF"}
-function showScreen(id){var s=["menu-screen","practice-screen","result-screen"];for(var i=0;i<s.length;i++)document.getElementById(s[i]).style.display=s[i]===id?"flex":"none"}
-function goToMenu(){stopAuto();showScreen("menu-screen");isRetryMode=false}
-function shuffleArray(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
-
-function openJump(){
-  var grid=document.getElementById("jump-grid");var html="";
-  for(var i=0;i<currentPhrases.length;i++){
-    var cls="jump-cell";if(i===phraseIndex)cls+=" active";else if(phraseStatus[i]==='done')cls+=" done";else if(phraseStatus[i]==='has-wrong')cls+=" has-wrong";
-    html+='<button class="'+cls+'" onclick="jumpTo('+i+')">'+(i+1)+'</button>';
+// ===== MENU =====
+function buildMenu(){
+  var g=$('menu-grid'),h='',total=0;
+  for(var i=0;i<DB.length;i++){
+    var ex=DB[i],st=GE(ex.id),hist=st.h||{};
+    var okC=0,ngC=0;
+    for(var k in hist){if(hist[k]==='ok')okC++;else ngC++}
+    var done=okC+ngC,pct=ex.total>0?Math.round(done/ex.total*100):0;
+    var secN=ex.sections.length>1?ex.sections.map(function(s){return s.title}).join(', '):'';
+    var tName=ex.sections.length===1?ex.sections[0].title:ex.sections[0].title.split('（')[0];
+    h+='<div class="menu-card" onclick="selectEx('+i+')">';
+    h+='<div class="mc-top"><span class="mc-num mono">'+ex.id+'</span><span class="mc-title">'+tName+'</span><span class="mc-count mono">'+ex.total+'問</span></div>';
+    h+='<div class="mc-progress"><div class="mc-progress-fill" style="width:'+pct+'%"></div></div>';
+    h+='<div class="mc-stats">';
+    if(done>0){h+='<span>進捗 '+pct+'%</span><span class="mc-stat-ok">◯'+okC+'</span><span class="mc-stat-ng">✕'+ngC+'</span>'}
+    else{h+='<span>未学習</span>'}
+    h+='</div>';
+    if(secN)h+='<div class="mc-sections">'+secN+'</div>';
+    h+='</div>';
+    total+=ex.total;
   }
-  grid.innerHTML=html;document.getElementById("jump-overlay").classList.add("visible");
+  g.innerHTML=h;
+  $('menu-sub').textContent=DB.length+' Exercises \u00B7 '+total+' Items';
 }
-function closeJump(){document.getElementById("jump-overlay").classList.remove("visible")}
-function jumpTo(idx){closeJump();if(idx===phraseIndex)return;if(autoMode){stopAuto();autoPaused=false}phraseIndex=idx;updateUI()}
+function toggleShuffle(){shuffle=!shuffle;$('sw-shuffle').className=shuffle?'sw on':'sw'}
 
-function startPractice(list){
-  stopAuto();currentPhrases=list||(doShuffle?shuffleArray(phrases.slice()):phrases.slice());
-  phraseIndex=0;flipped=false;scoreCorrect=0;scoreWrong=0;wrongItems=[];
-  phraseStatus=[];for(var i=0;i<currentPhrases.length;i++)phraseStatus.push('pending');
-  if(!list)isRetryMode=false;autoPaused=false;
-  showScreen("practice-screen");
-  document.getElementById("header-label").textContent=isRetryMode?"\u274c \u518d\u30c1\u30e3\u30ec\u30f3\u30b8":autoMode?"\u25b6 Auto Play":"Ex.8 \u77ac\u9593\u82f1\u4f5c";
-  document.getElementById("score-bar").style.display=autoMode?"none":"flex";
-  document.getElementById("auto-bar").classList.toggle("visible",autoMode);
-  updateUI();
-  if(autoMode&&!autoPaused)startAutoStep();
+function selectEx(i){curExIdx=i;curEx=DB[i];if(curEx.sections.length>1)openSec();else openMode(null)}
+
+// ===== SECTION SELECT =====
+var secSel=[];
+function openSec(){
+  secSel=[];for(var i=0;i<curEx.sections.length;i++)secSel.push(true);
+  $('sec-title').textContent=curEx.id;
+  $('sec-sub').textContent='セクションを選択';
+  renderSecList();$('ov-sec').classList.add('visible');
+}
+function closeSec(){$('ov-sec').classList.remove('visible')}
+function renderSecList(){
+  var l=$('sec-list'),h='';
+  for(var i=0;i<curEx.sections.length;i++){
+    var s=curEx.sections[i],sel=secSel[i];
+    h+='<div class="sec-item'+(sel?' selected':'')+'" onclick="toggleSecItem('+i+')"><div class="sec-cb"></div><span class="sec-name">'+s.title+'</span><span class="sec-cnt mono">'+s.items.length+'</span></div>';
+  }
+  l.innerHTML=h;$('sec-ok').disabled=!secSel.some(function(v){return v});
+}
+function toggleSecItem(i){secSel[i]=!secSel[i];renderSecList()}
+function toggleAllSec(){var all=secSel.every(function(v){return v});for(var i=0;i<secSel.length;i++)secSel[i]=!all;renderSecList()}
+function confirmSec(){closeSec();openMode(secSel)}
+
+// ===== MODE SELECT =====
+function openMode(secSelArr){
+  pendingSecSel=secSelArr;
+  var st=GE(curEx.id),hist=st.h||{},li=st.li||0;
+  var okC=0,ngC=0;
+  for(var k in hist){if(hist[k]==='ok')okC++;else ngC++}
+  var done=okC+ngC;
+  var tName=curEx.sections.length===1?curEx.sections[0].title:curEx.sections[0].title.split('（')[0];
+  $('mode-title').textContent=curEx.id+' '+tName;
+  var b='';
+  b+='<button class="mode-btn start" onclick="startMode(\'start\')"><span class="icon">▶</span><div class="info"><div>最初から</div><div class="info-sub">全問チャレンジ</div></div></button>';
+  b+='<button class="mode-btn resume" onclick="startMode(\'resume\')"'+(done===0?' disabled':'')+' ><span class="icon">↻</span><div class="info"><div>続きから</div><div class="info-sub">'+(done>0?'問'+(li+1)+'から再開（'+done+'/'+curEx.total+'済）':'データなし')+'</div></div></button>';
+  b+='<button class="mode-btn retry" onclick="startMode(\'retry\')"'+(ngC===0?' disabled':'')+' ><span class="icon">❌</span><div class="info"><div>❌だけ復習</div><div class="info-sub">'+(ngC>0?ngC+'問':'間違いなし')+'</div></div></button>';
+  b+='<button class="mode-btn reset" onclick="confirmReset()"><span class="icon">🗑</span><div class="info"><div>履歴リセット</div></div></button>';
+  b+='<button class="mode-btn mcancel" onclick="closeMode()"><span class="icon">←</span><div class="info"><div>戻る</div></div></button>';
+  $('mode-body').innerHTML=b;$('ov-mode').classList.add('visible');
+}
+function closeMode(){$('ov-mode').classList.remove('visible')}
+
+// ===== CONFIRM RESET =====
+function confirmReset(){
+  $('confirm-text').textContent=curEx.id+' の学習履歴をリセットしますか？';
+  $('confirm-yes').onclick=function(){RE(curEx.id);closeConfirm();closeMode();buildMenu()};
+  $('ov-confirm').classList.add('visible');
+}
+function closeConfirm(){$('ov-confirm').classList.remove('visible')}
+
+// ===== START PRACTICE =====
+function startMode(mode){
+  closeMode();
+  items=[];
+  var secs=curEx.sections;
+  for(var si=0;si<secs.length;si++){
+    if(pendingSecSel && !pendingSecSel[si])continue;
+    for(var ii=0;ii<secs[si].items.length;ii++){
+      items.push({ja:secs[si].items[ii].ja, en:secs[si].items[ii].en, sec:secs[si].title, key:si+'-'+ii});
+    }
+  }
+
+  var st=GE(curEx.id),hist=st.h||{};
+
+  if(mode==='retry'){
+    items=items.filter(function(it){return hist[it.key]==='ng'});
+  }
+
+  if(shuffle){for(var i=items.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=items[i];items[i]=items[j];items[j]=t}}
+
+  if(mode==='resume'){
+    var li=st.li||0;
+    var found=-1;
+    for(var i=li;i<items.length;i++){if(!hist[items[i].key]){found=i;break}}
+    if(found===-1){for(var i=0;i<li;i++){if(!hist[items[i].key]){found=i;break}}}
+    idx=found>=0?found:0;
+  }else{
+    idx=0;
+  }
+
+  cOk=0;cNg=0;sessionWrong=[];
+  qStatus=[];
+  for(var i=0;i<items.length;i++){
+    var h=hist[items[i].key];
+    if(h==='ok')qStatus.push('done');
+    else if(h==='ng')qStatus.push('has-wrong');
+    else qStatus.push('pending');
+  }
+
+  var tName=curEx.sections.length===1?curEx.sections[0].title:curEx.sections[0].title.split('（')[0];
+  $('hdr-title').innerHTML='<b>'+curEx.id+'</b> '+tName;
+  showScreen('scr-practice');showCard();
 }
 
-function updateUI(){
-  var p=currentPhrases[phraseIndex];
-  var total=currentPhrases.length;
-  document.getElementById("prac-counter").textContent=(phraseIndex+1)+"/"+total;
-  document.getElementById("progress-num").textContent=(phraseIndex+1)+"/"+total;
-  document.getElementById("progress-fill").style.width=((phraseIndex+1)/total*100)+"%";
-  // Front = Japanese, Back = English (fixed for 瞬間英作)
-  var ft=document.getElementById("front-text");ft.textContent=p.ja;ft.className="card-text ja"+(p.ja.length>25?" small":"");
-  var bt=document.getElementById("back-text");bt.textContent=p.en;bt.className="card-text en"+(p.en.length>45?" small":"");
-  document.getElementById("card-inner").classList.remove("flipped");flipped=false;
-  if(!autoMode)document.getElementById("action-row").classList.add("hidden");
-  document.getElementById("tap-hint").textContent=autoMode?(autoPaused?"\u4e00\u6642\u505c\u6b62\u4e2d":"Auto Play \u518d\u751f\u4e2d..."):"\u30bf\u30c3\u30d7\u3067\u7b54\u3048\u3092\u898b\u308b";
-  document.getElementById("score-correct").textContent=scoreCorrect;
-  document.getElementById("score-wrong").textContent=scoreWrong;
-  var cw=document.querySelector(".card-wrapper");cw.classList.remove("animate-in");void cw.offsetWidth;cw.classList.add("animate-in");
+// ===== PRACTICE UI =====
+function $(id){return document.getElementById(id)}
+function showScreen(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});$(id).classList.add('active')}
+
+function showCard(dir){
+  var p=items[idx],n=items.length;
+  $('counter').textContent=(idx+1)+'/'+n;
+  $('progress-fill').style.width=((idx+1)/n*100)+'%';
+  var badge=$('section-badge');
+  badge.textContent=curEx.sections.length>1?p.sec:'';
+  var qt=$('q-text');qt.textContent=p.ja;qt.className='q-text'+(p.ja.length>20?' small':'');
+  var at=$('a-text');at.textContent=p.en;at.className='a-text'+(p.en.length>40?' small':'');
+  var as=$('a-section');as.classList.remove('revealed');as.classList.add('hidden-answer');
+  revealed=false;
+  var hm=$('q-hist'),st=GE(curEx.id),hist=st.h||{},prev=hist[p.key];
+  if(prev==='ok'){hm.className='history-mark ok';hm.textContent='前回◯'}
+  else if(prev==='ng'){hm.className='history-mark ng';hm.textContent='前回✕'}
+  else{hm.className='history-mark';hm.textContent=''}
+  $('btn-prev').disabled=(idx===0);
+  $('btn-next').disabled=(idx>=n-1);
+  $('btn-wrong').disabled=true;
+  $('btn-ok').disabled=true;
+  $('s-ok').textContent=cOk;
+  $('s-ng').textContent=cNg;
+  var card=$('card');card.classList.remove('anim-next','anim-prev');
+  void card.offsetWidth;
+  if(dir==='next')card.classList.add('anim-next');
+  else if(dir==='prev')card.classList.add('anim-prev');
 }
 
-function flipCard(){
-  if(flipped)return;flipped=true;
-  document.getElementById("card-inner").classList.add("flipped");
-  if(!autoMode)document.getElementById("action-row").classList.remove("hidden");
-  document.getElementById("tap-hint").textContent=autoMode?"Auto Play \u518d\u751f\u4e2d...":"\u899a\u3048\u305f\uff1f";
-  speakText(currentPhrases[phraseIndex].en,'en');
-}
-function answerCard(correct){
-  if(!flipped)return;
-  if(correct){scoreCorrect++;phraseStatus[phraseIndex]='done'}
-  else{scoreWrong++;wrongItems.push(currentPhrases[phraseIndex]);phraseStatus[phraseIndex]='has-wrong'}
-  if(phraseIndex+1>=currentPhrases.length)showResults();
-  else{phraseIndex++;flipped=false;updateUI()}
+function revealAnswer(){
+  if(revealed)return;revealed=true;
+  var as=$('a-section');as.classList.remove('hidden-answer');as.classList.add('revealed');
+  $('btn-wrong').disabled=false;$('btn-ok').disabled=false;
+  speak(items[idx].en,'en');
 }
 
-function showResults(){
-  stopAuto();
-  if(autoMode){var tc=currentPhrases.length;document.getElementById("result-pct").textContent="\u2713";document.getElementById("result-sub").textContent=tc+" cards";document.getElementById("result-correct").textContent=tc;document.getElementById("result-wrong").textContent="0";document.getElementById("retry-label").style.display="none";document.getElementById("retry-wrong-btn").style.display="none"}
-  else{var tc=scoreCorrect+scoreWrong,pct=Math.round(scoreCorrect/tc*100);document.getElementById("result-pct").textContent=pct+"%";document.getElementById("result-sub").textContent=scoreCorrect+" / "+tc+" correct";document.getElementById("result-correct").textContent=scoreCorrect;document.getElementById("result-wrong").textContent=scoreWrong;var n=wrongItems.length;document.getElementById("retry-label").style.display=n>0?"block":"none";document.getElementById("retry-wrong-btn").style.display=n>0?"block":"none";document.getElementById("retry-count").textContent=n}
-  showScreen("result-screen");
-}
-function retryWrong(){var list=wrongItems.slice();isRetryMode=true;wrongItems=[];startPractice(list)}
-
-var CIRC=2*Math.PI*17;
-function updateRing(r,t){var el=document.getElementById("ring-fg"),tx=document.getElementById("timer-text");if(!el)return;el.setAttribute("stroke-dashoffset",String(CIRC*(1-r/t)));tx.textContent=Math.ceil(r)}
-function stopAuto(){clearTimeout(autoTimerId);clearInterval(autoCountdownId);autoTimerId=null;autoCountdownId=null}
-function startAutoStep(){
-  stopAuto();if(autoPaused)return;
-  // Speak Japanese first
-  speakText(currentPhrases[phraseIndex].ja,'ja');
-  updateRing(autoFrontSec,autoFrontSec);var t0=Date.now();
-  autoCountdownId=setInterval(function(){updateRing(Math.max(0,autoFrontSec-(Date.now()-t0)/1000),autoFrontSec)},50);
-  autoTimerId=setTimeout(function(){clearInterval(autoCountdownId);flipCard();updateRing(autoBackSec,autoBackSec);var t1=Date.now();autoCountdownId=setInterval(function(){updateRing(Math.max(0,autoBackSec-(Date.now()-t1)/1000),autoBackSec)},50);autoTimerId=setTimeout(function(){clearInterval(autoCountdownId);autoAdvance()},autoBackSec*1000)},autoFrontSec*1000);
-}
-function autoAdvance(){
-  phraseStatus[phraseIndex]='done';
-  if(phraseIndex+1>=currentPhrases.length){stopAuto();showResults()}
-  else{phraseIndex++;flipped=false;updateUI();if(!autoPaused)startAutoStep()}
-}
-function toggleAutoPause(){
-  autoPaused=!autoPaused;
-  document.getElementById("pause-icon").style.display=autoPaused?"none":"block";
-  document.getElementById("play-icon").style.display=autoPaused?"block":"none";
-  document.getElementById("pause-label").textContent=autoPaused?"\u518d\u958b":"\u4e00\u6642\u505c\u6b62";
-  document.getElementById("tap-hint").textContent=autoPaused?"\u4e00\u6642\u505c\u6b62\u4e2d":"Auto Play \u518d\u751f\u4e2d...";
-  if(autoPaused)stopAuto();else startAutoStep();
+function judge(ok){
+  if(!revealed)return;
+  var key=items[idx].key;
+  if(ok){cOk++;qStatus[idx]='done'}else{cNg++;qStatus[idx]='has-wrong';sessionWrong.push(items[idx])}
+  var st=GE(curEx.id);if(!st.h)st.h={};
+  st.h[key]=ok?'ok':'ng';st.li=idx;SE(curEx.id,st);
+  if(idx+1>=items.length){showResult();return}
+  idx++;showCard('next');
 }
 
-document.addEventListener("keydown",function(e){
-  if(document.getElementById("practice-screen").style.display==="none")return;
-  if(e.key===" "||e.key==="Enter"){e.preventDefault();flipCard()}
-  if(e.key==="ArrowRight"||e.key==="o")answerCard(true);
-  if(e.key==="ArrowLeft"||e.key==="x")answerCard(false);
+function goPrev(){if(idx>0){idx--;showCard('prev')}}
+function goNext(){if(idx+1<items.length){idx++;showCard('next')}}
+
+function backToMenu(){
+  speechSynthesis.cancel();
+  $('ov-result').classList.remove('visible');
+  buildMenu();showScreen('scr-menu');
+}
+
+// ===== JUMP =====
+function openJump(){
+  var g=$('jump-grid'),h='';
+  for(var i=0;i<items.length;i++){
+    var c='jump-cell';if(i===idx)c+=' active';else if(qStatus[i]==='done')c+=' done';else if(qStatus[i]==='has-wrong')c+=' has-wrong';
+    h+='<button class="'+c+'" onclick="jumpTo('+i+')">'+(i+1)+'</button>';
+  }
+  g.innerHTML=h;$('ov-jump').classList.add('visible');
+}
+function closeJump(){$('ov-jump').classList.remove('visible')}
+function jumpTo(i){closeJump();if(i===idx)return;var d=i>idx?'next':'prev';idx=i;showCard(d)}
+
+// ===== RESULT =====
+function showResult(){
+  var t=cOk+cNg,pct=t>0?Math.round(cOk/t*100):0;
+  $('r-pct').textContent=pct+'%';
+  $('r-sub').textContent=cOk+' / '+t+' correct';
+  $('r-ok').textContent=cOk;$('r-ng').textContent=cNg;
+  $('r-retry-n').textContent=sessionWrong.length;
+  $('r-retry').style.display=sessionWrong.length>0?'block':'none';
+  $('ov-result').classList.add('visible');
+}
+function restartFromResult(){
+  $('ov-result').classList.remove('visible');
+  idx=0;cOk=0;cNg=0;sessionWrong=[];
+  qStatus=[];for(var i=0;i<items.length;i++)qStatus.push('pending');
+  showCard();
+}
+function retryWrongFromResult(){
+  $('ov-result').classList.remove('visible');
+  items=sessionWrong.slice();
+  idx=0;cOk=0;cNg=0;sessionWrong=[];
+  qStatus=[];for(var i=0;i<items.length;i++)qStatus.push('pending');
+  if(shuffle){for(var i=items.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=items[i];items[i]=items[j];items[j]=t}}
+  showCard();
+}
+
+// ===== KEYS =====
+document.addEventListener('keydown',function(e){
+  if($('scr-practice').classList.contains('active')&&!$('ov-jump').classList.contains('visible')){
+    if(e.key===' '||e.key==='Enter'){e.preventDefault();revealAnswer()}
+    if(e.key==='ArrowRight'&&revealed)judge(true);
+    if(e.key==='ArrowLeft'&&revealed)judge(false);
+  }
 });
 
+// ===== INIT =====
+buildMenu();
 </script>
 </body>
 </html>
